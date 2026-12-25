@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SVALBARD BAY 07 — Cryogenic Alpine Seed Vault Periodic Viability Audit</title>
+  <style>
+    :root {
+      --obsidian: #07070a;
+      --obsidian-recessed: #0b0b0f;
+      --paper: #f4f1ea;
+      --paper-lifted: #faf8f3;
+      --ink: #111114;
+      --ink-body: #2c2b28;
+      --muted: #6c6a63;
+      --paper-muted: rgba(244, 241, 234, 0.66);
+      --paper-faint: rgba(244, 241, 234, 0.42);
+      --rule-dark: rgba(244, 241, 234, 0.16);
+      --rule-dark-strong: rgba(244, 241, 234, 0.36);
+      --rule-light: rgba(17, 17, 20, 0.16);
+      --rule-light-strong: rgba(17, 17, 20, 0.88);
+      --vermilion: #ff2e17;
+
+      --display: "Helvetica Neue", "Arial Narrow", "Helvetica", sans-serif;
+      --serif: "Didot", "Bodoni 72", "Georgia", serif;
+      --mono: "SF Mono", "Menlo", "Consolas", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--display);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       BAND 1: Asymmetric Paper Title Block (58%) | Obsidian Vault Cutaway (42%)
+       ========================================================================= */
+    .opening-broadsheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1.36fr) minmax(490px, 1fr);
+      border-bottom: 1px solid var(--rule-light-strong);
+      width: 100%;
+    }
+
+    .title-folio {
+      background: var(--paper);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--rule-light-strong);
+      min-width: 0;
+    }
+
+    .folio-dateline {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 40px;
+      border-bottom: 1px solid var(--rule-light);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .folio-dateline strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .folio-headline-stage {
+      padding: 36px 40px 34px;
+    }
+
+    .folio-classification {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    h1.vault-designation {
+      font-family: var(--display);
+      font-size: 76px;
+      font-weight: 700;
+      letter-spacing: -0.042em;
+      line-height: 0.89;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1.vault-designation span {
+      display: block;
+    }
+
+    p.vault-deck {
+      margin-top: 18px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.24;
+      color: var(--ink-body);
+      max-width: 560px;
+    }
+
+    /* Engineering Drawing 2x3 Specification Title Block */
+    .spec-titleblock {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-light-strong);
+      background: var(--paper-lifted);
+    }
+
+    .spec-cell {
+      padding: 14px 20px 15px;
+      border-right: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+      min-width: 0;
+    }
+
+    .spec-cell:nth-child(3n) {
+      border-right: none;
+    }
+
+    .spec-cell:nth-last-child(-n + 3) {
+      border-bottom: none;
+    }
+
+    .spec-cell:first-child,
+    .spec-cell:nth-child(4) {
+      padding-left: 40px;
+    }
+
+    .spec-cell:nth-child(3),
+    .spec-cell:nth-child(6) {
+      padding-right: 40px;
+    }
+
+    .spec-cell.facility-span {
+      grid-column: span 2;
+    }
+
+    .spec-key {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .spec-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .spec-val .sub-unit {
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Right Obsidian Permafrost Cryo-Vault Architectural Cutaway */
+    .vault-plate {
+      background: var(--obsidian);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .plate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--rule-dark);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      color: var(--paper-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plate-header .status-code {
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    .cutaway-stage {
+      padding: 20px 28px 16px;
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .cutaway-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .chamber-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-dark);
+      background: var(--obsidian-recessed);
+    }
+
+    .chamber-metric {
+      padding: 15px 20px 16px;
+      border-right: 1px solid var(--rule-dark);
+      min-width: 0;
+    }
+
+    .chamber-metric:first-child {
+      padding-left: 32px;
+    }
+
+    .chamber-metric:last-child {
+      border-right: none;
+      padding-right: 32px;
+    }
+
+    .chamber-lbl {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--paper-faint);
+      margin-bottom: 5px;
+    }
+
+    .chamber-num {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--paper);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chamber-num.alert {
+      color: var(--vermilion);
+    }
+
+    .chamber-sub {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--paper-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       BAND 2: Gapless 2x2 Herbarium Specimen Folio Matrix (Warm Paper)
+       ========================================================================= */
+    .specimen-band {
+      background: var(--paper);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-light-strong);
+    }
+
+    .band-masthead {
+      padding: 34px 40px 22px;
+      border-bottom: 1px solid var(--rule-light);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      column-gap: 40px;
+      align-items: end;
+    }
+
+    .band-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .band-title {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.012em;
+      color: var(--ink);
+    }
+
+    .band-calibration-note {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      border-left: 1px solid var(--rule-light);
+      padding-left: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .band-calibration-note strong {
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    .herbarium-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .specimen-folio {
+      padding: 32px 40px 34px;
+      border-right: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .specimen-folio:nth-child(2n) {
+      border-right: none;
+    }
+
+    .specimen-folio:nth-last-child(-n + 2) {
+      border-bottom: none;
+    }
+
+    .specimen-folio.flagged {
+      background: var(--paper-lifted);
+      box-shadow: inset 3px 0 0 var(--vermilion);
+    }
+
+    .specimen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .specimen-id-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .acc-code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .specimen-folio.flagged .acc-code {
+      color: var(--vermilion);
+    }
+
+    .specimen-status {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      color: var(--muted);
+    }
+
+    .specimen-status.regen {
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    h3.species-binomial {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .species-common {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .viability-readout {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .viability-num {
+      font-family: var(--display);
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.92;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .specimen-folio.flagged .viability-num {
+      color: var(--vermilion);
+    }
+
+    .viability-lbl {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .specimen-folio.flagged .viability-lbl {
+      color: var(--vermilion);
+    }
+
+    .specimen-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .sp-datum {
+      padding: 10px 12px 10px 0;
+      border-right: 1px solid var(--rule-light);
+    }
+
+    .sp-datum:not(:first-child) {
+      padding-left: 14px;
+    }
+
+    .sp-datum:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .sp-k {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .sp-v {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sp-v.alert {
+      color: var(--vermilion);
+    }
+
+    .specimen-note {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink-body);
+    }
+
+    .specimen-note strong {
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       BAND 3: Full-Bleed Obsidian Cryo-Valve Excursion Oscillograph Stratum
+       ========================================================================= */
+    .incident-stratum {
+      background: var(--obsidian);
+      color: var(--paper);
+      border-bottom: 1px solid var(--rule-dark-strong);
+      display: grid;
+      grid-template-columns: minmax(380px, 0.62fr) minmax(0, 1fr);
+    }
+
+    .incident-dossier {
+      padding: 38px 36px 40px 40px;
+      border-right: 1px solid var(--rule-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .incident-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--vermilion);
+      margin-bottom: 10px;
+    }
+
+    .incident-heading {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--paper);
+      margin-bottom: 16px;
+    }
+
+    .incident-narrative {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: rgba(244, 241, 234, 0.84);
+    }
+
+    .incident-narrative code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--paper);
+    }
+
+    .incident-narrative .peak-val {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--vermilion);
+    }
+
+    .valve-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .valve-spec {
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--rule-dark);
+      border-right: 1px solid var(--rule-dark);
+    }
+
+    .valve-spec:nth-child(2n) {
+      border-right: none;
+      padding-left: 16px;
+      padding-right: 0;
+    }
+
+    .valve-spec:nth-last-child(-n + 2) {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .valve-k {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--paper-faint);
+      margin-bottom: 4px;
+    }
+
+    .valve-v {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--paper);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .valve-v.alert {
+      color: var(--vermilion);
+    }
+
+    .oscillograph-panel {
+      background: var(--obsidian-recessed);
+      padding: 30px 40px 30px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .osc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--rule-dark);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--paper-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .osc-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* =========================================================================
+       BAND 4: Biochemical Assay Split Bench — Table (1fr) | 2D Plot (360px)
+       ========================================================================= */
+    .assay-band {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .assay-bench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      width: 100%;
+    }
+
+    .assay-table-region {
+      padding: 28px 34px 40px 40px;
+      border-right: 1px solid var(--rule-light);
+      min-width: 0;
+    }
+
+    table.biochem-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.biochem-matrix thead th {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: right;
+      vertical-align: bottom;
+      padding: 0 8px 11px;
+      border-bottom: 1px solid var(--rule-light-strong);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    table.biochem-matrix thead th .th-unit {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-body);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    table.biochem-matrix thead th:first-child,
+    table.biochem-matrix thead th:nth-child(2),
+    table.biochem-matrix thead th:last-child {
+      text-align: left;
+    }
+
+    table.biochem-matrix thead th:first-child {
+      padding-left: 10px;
+    }
+
+    table.biochem-matrix thead th:last-child {
+      padding-left: 16px;
+      padding-right: 0;
+    }
+
+    table.biochem-matrix tbody td {
+      padding: 15px 8px;
+      border-bottom: 1px solid var(--rule-light);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      text-align: right;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    table.biochem-matrix tbody td:first-child {
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding-left: 10px;
+    }
+
+    table.biochem-matrix tbody td:nth-child(2) {
+      text-align: left;
+      color: var(--ink-body);
+    }
+
+    table.biochem-matrix tbody td:last-child {
+      text-align: left;
+      padding-left: 16px;
+      padding-right: 0;
+      font-family: var(--display);
+      font-size: 13px;
+      color: var(--ink-body);
+      white-space: normal;
+    }
+
+    table.biochem-matrix tbody tr.row-flagged {
+      background: var(--paper-lifted);
+    }
+
+    table.biochem-matrix tbody tr.row-flagged td:first-child {
+      box-shadow: inset 2px 0 0 var(--vermilion);
+      color: var(--vermilion);
+    }
+
+    table.biochem-matrix tbody tr.row-flagged td.val-viability,
+    table.biochem-matrix tbody tr.row-flagged td.val-ph {
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    table.biochem-matrix tbody tr.row-control td {
+      border-top: 3px double var(--rule-light-strong);
+      color: var(--muted);
+    }
+
+    table.biochem-matrix tbody tr.row-control td:first-child,
+    table.biochem-matrix tbody tr.row-control td:last-child {
+      color: var(--muted);
+    }
+
+    .matrix-footnote {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-footnote strong {
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    /* Right 2D Scatter Quadrant Panel */
+    .scatter-region {
+      padding: 26px 40px 36px 26px;
+      background: var(--paper-lifted);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .scatter-head {
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .scatter-head span:last-child {
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .scatter-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .scatter-caption {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-light);
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       BAND 5: Paper-Grounded Double-Rule Dual-Key Certificate Closure
+       ========================================================================= */
+    footer.certificate-closure {
+      background: var(--paper);
+      color: var(--ink);
+      border-top: 3px double var(--rule-light-strong);
+      padding: 28px 40px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 336px;
+      column-gap: 40px;
+      align-items: stretch;
+    }
+
+    .attestation-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .attestation-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .attestation-row {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr 1.35fr;
+      gap: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .att-k {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .att-v {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Compact Rectangular Obsidian Cryptographic Seal Block */
+    .seal-block {
+      background: var(--obsidian);
+      color: var(--paper);
+      padding: 20px 24px;
+      border-top: 2px solid var(--vermilion);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .seal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      color: var(--paper-faint);
+    }
+
+    .seal-top .dual-key {
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    .seal-hash {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--paper);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seal-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-dark);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.03em;
+      color: var(--paper-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Responsive Fallback below desktop target widths */
+    @media (max-width: 1180px) {
+      .opening-broadsheet,
+      .incident-stratum,
+      .assay-bench,
+      footer.certificate-closure {
+        grid-template-columns: 1fr;
+      }
+      .title-folio,
+      .incident-dossier,
+      .assay-table-region {
+        border-right: none;
+        border-bottom: 1px solid var(--rule-light-strong);
+      }
+      .incident-dossier {
+        border-bottom-color: var(--rule-dark);
+      }
+      .band-masthead {
+        grid-template-columns: 1fr;
+        row-gap: 14px;
+      }
+      .band-calibration-note {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--rule-light);
+        padding-top: 10px;
+      }
+      .herbarium-grid {
+        grid-template-columns: 1fr;
+      }
+      .specimen-folio {
+        border-right: none;
+        border-bottom: 1px solid var(--rule-light);
+      }
+      .specimen-folio:last-child {
+        border-bottom: none;
+      }
+      footer.certificate-closure {
+        row-gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       BAND 1: Paper-First Engineering Title Block | Obsidian Permafrost Cutaway
+       ========================================================================= -->
+  <header class="opening-broadsheet">
+    <div class="title-folio">
+      <div class="folio-dateline">
+        <span>PROTOCOL <strong>FAO Genebank Rev. 2024</strong></span>
+        <span>AUDIT DATE <strong>2026-12-04 UTC</strong> &middot; 78&deg;14.1'N, 15&deg;29.5'E</span>
+      </div>
+
+      <div class="folio-headline-stage">
+        <div class="folio-classification">PERIODIC VIABILITY AUDIT &middot; NORDIC CRYO-GENETIC ARCHIVE</div>
+        <h1 class="vault-designation">
+          <span>SVALBARD</span>
+          <span>BAY 07</span>
+        </h1>
+        <p class="vault-deck">Cryogenic Alpine Seed Vault Periodic Viability Audit</p>
+      </div>
+
+      <div class="spec-titleblock" aria-label="Vault audit metadata">
+        <div class="spec-cell facility-span">
+          <div class="spec-key">FACILITY &amp; CHAMBER</div>
+          <div class="spec-val">Arctic Permafrost Cryo-Vault &middot; Vault Bay 07 (Permafrost Tunnel <span class="nowrap">120 m</span>)</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-key">ELEVATION</div>
+          <div class="spec-val">130 m a.s.l.</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-key">ACTIVE ACCESSIONS</div>
+          <div class="spec-val">14,820 lots<br /><span class="sub-unit">482.6 kg net seed mass</span></div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-key">LEAD CURATOR</div>
+          <div class="spec-val">Dr. Henrik Solberg</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-key">CHAMBER HUMIDITY</div>
+          <div class="spec-val">11.2% RH</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Obsidian Plate: Architectural Permafrost Tunnel & Dewar Bay Cutaway -->
+    <aside class="vault-plate" aria-label="Permafrost tunnel cutaway and cryogenic chamber state">
+      <div class="plate-header">
+        <span>FIG. 01 &middot; PERMAFROST TUNNEL SECTION</span>
+        <span class="status-code">1 REGEN FLAG &middot; V-07B LOGGED</span>
+      </div>
+
+      <div class="cutaway-stage">
+        <svg class="cutaway-svg" viewBox="0 0 540 264" role="img" aria-label="Architectural geological cutaway showing the 120 m permafrost tunnel at 130 m a.s.l. leading to Vault Bay 07 with liquid nitrogen manifold V-07B and bypass V-07R">
+          <!-- Reference Datum Horizontal Grid -->
+          <line x1="20" y1="224" x2="520" y2="224" stroke="rgba(244,241,234,0.22)" stroke-width="1" />
+
+          <!-- Subtle Sloped Permafrost Geological Bedding Strata -->
+          <g stroke="rgba(244,241,234,0.07)" stroke-width="1">
+            <line x1="150" y1="88" x2="516" y2="68" />
+            <line x1="108" y1="112" x2="516" y2="90" />
+            <line x1="80" y1="136" x2="328" y2="122" />
+            <line x1="56" y1="158" x2="328" y2="144" />
+          </g>
+
+          <!-- Arctic Mountain Overburden & Rock Profile -->
+          <polygon
+            points="20,192 66,158 148,92 252,48 516,38 516,224 20,224"
+            fill="rgba(244,241,234,0.04)"
+          />
+          <polyline
+            points="20,192 66,158 148,92 252,48 516,38"
+            fill="none"
+            stroke="rgba(244,241,234,0.62)"
+            stroke-width="1.2"
+          />
+
+          <!-- Overburden Label -->
+          <text x="262" y="31" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="0.1em" fill="rgba(244,241,234,0.48)">ARCTIC PERMAFROST OVERBURDEN</text>
+
+          <!-- Portal Elevation Marker (130 m a.s.l.) -->
+          <line x1="66" y1="138" x2="66" y2="224" stroke="rgba(244,241,234,0.42)" stroke-width="1" stroke-dasharray="2 3" />
+          <line x1="20" y1="138" x2="66" y2="138" stroke="rgba(244,241,234,0.34)" stroke-width="1" />
+          <rect x="61" y="160" width="9" height="24" fill="#07070a" stroke="#f4f1ea" stroke-width="1" />
+          <text x="20" y="121" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#f4f1ea">PORTAL</text>
+          <text x="20" y="133" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" fill="rgba(244,241,234,0.68)">130 m a.s.l.</text>
+
+          <!-- 120 m Permafrost Tunnel Bore -->
+          <rect x="70" y="162" width="256" height="22" fill="#07070a" stroke="rgba(244,241,234,0.74)" stroke-width="1" />
+          <!-- Bulkhead Airlock Doors inside Tunnel -->
+          <line x1="146" y1="162" x2="146" y2="184" stroke="rgba(244,241,234,0.36)" stroke-width="1" />
+          <line x1="238" y1="162" x2="238" y2="184" stroke="rgba(244,241,234,0.36)" stroke-width="1" />
+          <line x1="314" y1="162" x2="314" y2="184" stroke="#f4f1ea" stroke-width="1.5" />
+
+          <!-- Tunnel Length Architectural Dimension Line (120 m) -->
+          <line x1="70" y1="201" x2="326" y2="201" stroke="rgba(244,241,234,0.45)" stroke-width="1" />
+          <line x1="70" y1="196" x2="70" y2="206" stroke="rgba(244,241,234,0.45)" stroke-width="1" />
+          <line x1="326" y1="196" x2="326" y2="206" stroke="rgba(244,241,234,0.45)" stroke-width="1" />
+          <rect x="128" y="193" width="140" height="15" fill="#07070a" />
+          <text x="198" y="203.5" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="0.06em" fill="#f4f1ea">TUNNEL BORE · 120 m</text>
+
+          <!-- Vault Bay 07 Cryogenic Chamber -->
+          <rect x="326" y="108" width="174" height="94" fill="#0b0b0f" stroke="#f4f1ea" stroke-width="1.2" />
+          <!-- Inner Insulated Chamber Wall -->
+          <rect x="331" y="113" width="164" height="84" fill="none" stroke="rgba(244,241,234,0.22)" stroke-width="1" />
+
+          <!-- Chamber Designation & Dewar Racks -->
+          <text x="340" y="127" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.1em" fill="#f4f1ea">VAULT BAY 07</text>
+          <text x="486" y="127" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" fill="rgba(244,241,234,0.58)">LN₂ VAPOR</text>
+
+          <!-- Three Schematic Cryo-Dewar Racks -->
+          <g fill="none" stroke="rgba(244,241,234,0.34)" stroke-width="1">
+            <rect x="340" y="148" width="40" height="40" />
+            <line x1="340" y1="161" x2="380" y2="161" />
+            <line x1="340" y1="174" x2="380" y2="174" />
+
+            <rect x="392" y="148" width="40" height="40" />
+            <line x1="392" y1="161" x2="432" y2="161" />
+            <line x1="392" y1="174" x2="432" y2="174" />
+
+            <rect x="444" y="148" width="40" height="40" />
+            <line x1="444" y1="161" x2="484" y2="161" />
+            <line x1="444" y1="174" x2="484" y2="174" />
+          </g>
+          <text x="412" y="142" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.5" letter-spacing="0.06em" fill="rgba(244,241,234,0.52)">14,820 LOTS · 482.6 kg</text>
+
+          <!-- Liquid Nitrogen Manifold Feed & Redundant Bypass -->
+          <polyline points="354,108 354,84 446,84 446,108" fill="none" stroke="rgba(244,241,234,0.5)" stroke-width="1.2" />
+          <!-- Primary Valve V-07B (Frost-Seat Stick Fault Node) -->
+          <rect x="382" y="79" width="10" height="10" fill="#07070a" stroke="#ff2e17" stroke-width="1.6" />
+          <line x1="387" y1="79" x2="387" y2="62" stroke="#ff2e17" stroke-width="1" />
+          <text x="394" y="65" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#ff2e17">V-07B · 14 min STICK</text>
+
+          <!-- Redundant Bypass Line V-07R -->
+          <polyline points="370,84 370,97 430,97 430,84" fill="none" stroke="#f4f1ea" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="404" y="94" width="6" height="6" fill="#f4f1ea" />
+          <text x="454" y="100" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8" fill="rgba(244,241,234,0.78)">V-07R BYPASS</text>
+
+          <!-- Datum Coordinate Footer inside SVG -->
+          <text x="20" y="244" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="0.06em" fill="rgba(244,241,234,0.5)">DATUM 78&deg;14.1'N, 15&deg;29.5'E</text>
+          <text x="520" y="244" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="0.06em" fill="rgba(244,241,234,0.5)">NOMINAL LOCK -196.0 &deg;C &middot; 99.94% N₂</text>
+        </svg>
+      </div>
+
+      <div class="chamber-readout" aria-label="Cryo-chamber atmospheric telemetry">
+        <div class="chamber-metric">
+          <div class="chamber-lbl">STORAGE TEMP</div>
+          <div class="chamber-num">-196.0 &deg;C</div>
+          <div class="chamber-sub">LN₂ Vapor Phase</div>
+        </div>
+        <div class="chamber-metric">
+          <div class="chamber-lbl">VAPOR PURITY</div>
+          <div class="chamber-num">99.94% N₂</div>
+          <div class="chamber-sub">11.2% RH Chamber</div>
+        </div>
+        <div class="chamber-metric">
+          <div class="chamber-lbl">VIABILITY GATE</div>
+          <div class="chamber-num alert">3 / 4 PASS</div>
+          <div class="chamber-sub">ACC-1103 &lt; 85%</div>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         BAND 2: Gapless 2x2 Herbarium Specimen Folio Matrix (4 Priority Accessions)
+         ========================================================================= -->
+    <section class="specimen-band" aria-labelledby="heading-specimens">
+      <div class="band-masthead">
+        <div>
+          <div class="band-kicker">CRYO-PULL INSPECTIONS &middot; FOUR AUDITED PRIORITY ACCESSIONS</div>
+          <h2 id="heading-specimens" class="band-title">Priority Accession Viability Folios</h2>
+        </div>
+        <div class="band-calibration-note">
+          Regeneration cutoff: <strong>85.0% germination</strong> under FAO Genebank Rev. 2024. Stereo microscopy and controlled photoperiod germination scored per accession pull.
+        </div>
+      </div>
+
+      <div class="herbarium-grid">
+        <!-- Accession 1: ACC-0194 -->
+        <article class="specimen-folio">
+          <div class="specimen-top">
+            <div>
+              <div class="specimen-id-row">
+                <span class="acc-code">ACC-0194</span>
+                <span class="specimen-status">NOMINAL &middot; +11.4 pp</span>
+              </div>
+              <h3 class="species-binomial">Saxifraga oppositifolia</h3>
+              <div class="species-common">Purple Saxifrage &middot; Svalbard Ecotype</div>
+            </div>
+            <div class="viability-readout">
+              <div class="viability-num">96.4%</div>
+              <div class="viability-lbl">GERMINATION</div>
+            </div>
+          </div>
+
+          <div class="specimen-metrics">
+            <div class="sp-datum">
+              <div class="sp-k">CRYO TENURE</div>
+              <div class="sp-v">14 yr</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">MASS PULLED</div>
+              <div class="sp-v">420 mg</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">MOISTURE</div>
+              <div class="sp-v">4.8%</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">ASSAY ID</div>
+              <div class="sp-v">SB07-A1</div>
+            </div>
+          </div>
+
+          <p class="specimen-note">
+            Testa intact under 40&times; stereo microscopy; rapid radicle emergence at 45 &micro;mol/m&sup2;/s cool-white photoperiod after 18 h rehydration.
+          </p>
+        </article>
+
+        <!-- Accession 2: ACC-0412 -->
+        <article class="specimen-folio">
+          <div class="specimen-top">
+            <div>
+              <div class="specimen-id-row">
+                <span class="acc-code">ACC-0412</span>
+                <span class="specimen-status">NOMINAL &middot; +6.2 pp</span>
+              </div>
+              <h3 class="species-binomial">Hordeum vulgare</h3>
+              <div class="species-common">Nordic Six-Row Barley &middot; Landrace N-19</div>
+            </div>
+            <div class="viability-readout">
+              <div class="viability-num">91.2%</div>
+              <div class="viability-lbl">GERMINATION</div>
+            </div>
+          </div>
+
+          <div class="specimen-metrics">
+            <div class="sp-datum">
+              <div class="sp-k">CRYO TENURE</div>
+              <div class="sp-v">18 yr</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">MASS PULLED</div>
+              <div class="sp-v">1,850 mg</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">MOISTURE</div>
+              <div class="sp-v">5.1%</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">ASSAY ID</div>
+              <div class="sp-v">SB07-A2</div>
+            </div>
+          </div>
+
+          <p class="specimen-note">
+            Slight aleurone micro-fissuring in 3 of 50 grains; viability remains well above the 85% regeneration trigger.
+          </p>
+        </article>
+
+        <!-- Accession 3: ACC-0778 -->
+        <article class="specimen-folio">
+          <div class="specimen-top">
+            <div>
+              <div class="specimen-id-row">
+                <span class="acc-code">ACC-0778</span>
+                <span class="specimen-status">NOMINAL &middot; +3.5 pp</span>
+              </div>
+              <h3 class="species-binomial">Papaver dahlianum</h3>
+              <div class="species-common">Svalbard Poppy &middot; Adventdalen Ridge</div>
+            </div>
+            <div class="viability-readout">
+              <div class="viability-num">88.5%</div>
+              <div class="viability-lbl">GERMINATION</div>
+            </div>
+          </div>
+
+          <div class="specimen-metrics">
+            <div class="sp-datum">
+              <div class="sp-k">CRYO TENURE</div>
+              <div class="sp-v">11 yr</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">MASS PULLED</div>
+              <div class="sp-v">115 mg</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">MOISTURE</div>
+              <div class="sp-v">3.9%</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">ASSAY ID</div>
+              <div class="sp-v">SB07-A3</div>
+            </div>
+          </div>
+
+          <p class="specimen-note">
+            Minute dark seeds required 0.4 mL gibberellic acid pre-soak to break physiological dormancy; uniform cotyledon expansion recorded on Day 9.
+          </p>
+        </article>
+
+        <!-- Accession 4: ACC-1103 (Flagged below 85% threshold) -->
+        <article class="specimen-folio flagged">
+          <div class="specimen-top">
+            <div>
+              <div class="specimen-id-row">
+                <span class="acc-code">ACC-1103</span>
+                <span class="specimen-status regen">REGENERATION FLAG &middot; -11.0 pp</span>
+              </div>
+              <h3 class="species-binomial">Silene acaulis</h3>
+              <div class="species-common">Moss Campion &middot; High-Arctic Cushion</div>
+            </div>
+            <div class="viability-readout">
+              <div class="viability-num">74.0%</div>
+              <div class="viability-lbl">BELOW 85% CUTOFF</div>
+            </div>
+          </div>
+
+          <div class="specimen-metrics">
+            <div class="sp-datum">
+              <div class="sp-k">CRYO TENURE</div>
+              <div class="sp-v">16 yr</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">MASS PULLED</div>
+              <div class="sp-v">260 mg</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">MOISTURE</div>
+              <div class="sp-v alert">6.7%</div>
+            </div>
+            <div class="sp-datum">
+              <div class="sp-k">ASSAY ID</div>
+              <div class="sp-v alert">SB07-A4</div>
+            </div>
+          </div>
+
+          <p class="specimen-note">
+            <strong>Below 85% threshold — flagged for 2027 regeneration cycle.</strong> Elevated moisture traced to foil-laminate micro-pinhole in Secondary Sleeve B3.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         BAND 3: Full-Bleed Obsidian Cryo-Valve Incident & Thermal Oscillograph
+         ========================================================================= -->
+    <section class="incident-stratum" aria-labelledby="heading-incident">
+      <div class="incident-dossier">
+        <div>
+          <div class="incident-kicker">CRYO-VALVE INCIDENT RECORD &middot; MANIFOLD LINE V-07B</div>
+          <h2 id="heading-incident" class="incident-heading">14-Minute Frost-Seat Stick &amp; Bypass Recovery</h2>
+          <p class="incident-narrative">
+            Dewar Manifold Valve <code>V-07B</code> experienced a 14-minute frost-seat stick during the <code>06:20 UTC</code> nitrogen top-off, allowing vapor head temperature to rise briefly from <code>-196.0 &deg;C</code> to <span class="peak-val">-181.4 &deg;C</span> before redundant bypass line <code>V-07R</code> restored nominal cryogenic lock (<code>06:34 UTC</code>). No primary glass-transition threshold (<code>-130 &deg;C</code>) was approached.
+          </p>
+        </div>
+
+        <div class="valve-spec-grid" aria-label="Valve excursion summary">
+          <div class="valve-spec">
+            <div class="valve-k">EXCURSION WINDOW</div>
+            <div class="valve-v">06:20 &ndash; 06:34 UTC (14 min)</div>
+          </div>
+          <div class="valve-spec">
+            <div class="valve-k">VAPOR HEAD PEAK</div>
+            <div class="valve-v alert">-181.4 &deg;C (+14.6 &deg;C)</div>
+          </div>
+          <div class="valve-spec">
+            <div class="valve-k">RECOVERY PATH</div>
+            <div class="valve-v">Bypass V-07R Locked</div>
+          </div>
+          <div class="valve-spec">
+            <div class="valve-k">GLASS-TRANSITION FLOOR</div>
+            <div class="valve-v">-130 &deg;C (+51.4 &deg;C margin)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="oscillograph-panel">
+        <div class="osc-head">
+          <span>FIG. 02 &middot; VAPOR HEAD THERMAL TRACE (V-07B / V-07R)</span>
+          <span>2026-12-04 &middot; 06:15 &ndash; 06:40 UTC (&deg;C)</span>
+        </div>
+
+        <svg class="osc-svg" viewBox="0 0 760 242" role="img" aria-label="Horizontal time-series oscillograph plotting Vault Bay 07 vapor head temperature from 06:15 to 06:40 UTC, rising from -196.0 degrees Celsius to -181.4 degrees Celsius during the 14-minute V-07B valve stick before V-07R bypass restores nominal lock at 06:34 UTC, remaining 51.4 degrees Celsius below the -130 degrees Celsius glass-transition threshold">
+          <!-- Excursion Window Band (06:20 x=210.4 to 06:34 x=564.3) -->
+          <rect x="210.4" y="28" width="353.9" height="176" fill="rgba(255,46,23,0.06)" />
+
+          <!-- Horizontal Temperature Grid Hairlines (-200 to -120 °C; y = 32 + (-120 - T) * 2.15) -->
+          <g stroke="rgba(244,241,234,0.09)" stroke-width="1">
+            <line x1="84" y1="32" x2="716" y2="32" />
+            <line x1="84" y1="96.5" x2="716" y2="96.5" />
+            <line x1="84" y1="139.5" x2="716" y2="139.5" />
+            <line x1="84" y1="204" x2="716" y2="204" />
+          </g>
+
+          <!-- Vertical Time Grid Hairlines (06:15=84, 06:20=210.4, 06:25=336.8, 06:30=463.2, 06:35=589.6, 06:40=716) -->
+          <g stroke="rgba(244,241,234,0.08)" stroke-width="1">
+            <line x1="84" y1="28" x2="84" y2="204" stroke="rgba(244,241,234,0.34)" />
+            <line x1="210.4" y1="28" x2="210.4" y2="204" stroke="rgba(255,46,23,0.28)" />
+            <line x1="336.8" y1="28" x2="336.8" y2="204" />
+            <line x1="463.2" y1="28" x2="463.2" y2="204" />
+            <line x1="564.3" y1="28" x2="564.3" y2="204" stroke="rgba(244,241,234,0.26)" />
+            <line x1="589.6" y1="28" x2="589.6" y2="204" />
+            <line x1="716" y1="28" x2="716" y2="204" />
+          </g>
+
+          <!-- Y-Axis Temperature Labels -->
+          <g font-family="SF Mono, Menlo, Consolas, monospace" font-size="9" fill="rgba(244,241,234,0.5)" text-anchor="end">
+            <text x="74" y="35">-120 &deg;C</text>
+            <text x="74" y="56.5" fill="#ff2e17" font-weight="600">-130 &deg;C</text>
+            <text x="74" y="99.5">-150 &deg;C</text>
+            <text x="74" y="142.5">-170 &deg;C</text>
+            <text x="74" y="198.4" fill="#f4f1ea">-196 &deg;C</text>
+          </g>
+
+          <!-- Primary Glass-Transition Threshold Ceiling (-130 °C -> y = 53.5) -->
+          <line x1="84" y1="53.5" x2="716" y2="53.5" stroke="#ff2e17" stroke-width="1.2" stroke-dasharray="6 4" />
+          <text x="94" y="47" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" letter-spacing="0.08em" fill="#ff2e17">GLASS-TRANSITION THRESHOLD (-130 &deg;C) &mdash; UNAPPROACHED</text>
+
+          <!-- Excursion Span Dimension Bracket at Top -->
+          <line x1="210.4" y1="18" x2="564.3" y2="18" stroke="rgba(244,241,234,0.45)" stroke-width="1" />
+          <line x1="210.4" y1="14" x2="210.4" y2="22" stroke="rgba(244,241,234,0.45)" stroke-width="1" />
+          <line x1="564.3" y1="14" x2="564.3" y2="22" stroke="rgba(244,241,234,0.45)" stroke-width="1" />
+          <rect x="272" y="10" width="230" height="14" fill="#0b0b0f" />
+          <text x="387" y="20.5" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="0.08em" fill="#f4f1ea">14 min EXCURSION (06:20&ndash;06:34 UTC)</text>
+
+          <!-- Nominal -196.0 °C Baseline Reference (y = 195.4) -->
+          <line x1="84" y1="195.4" x2="716" y2="195.4" stroke="rgba(244,241,234,0.18)" stroke-width="1" stroke-dasharray="2 3" />
+
+          <!-- Peak Projection Guide & +51.4 °C Safety Margin Gauge (at x = 640) -->
+          <line x1="463.2" y1="164.0" x2="646" y2="164.0" stroke="rgba(255,46,23,0.34)" stroke-width="1" stroke-dasharray="2 3" />
+          <line x1="640" y1="53.5" x2="640" y2="164.0" stroke="rgba(244,241,234,0.52)" stroke-width="1" />
+          <line x1="635" y1="53.5" x2="645" y2="53.5" stroke="rgba(244,241,234,0.68)" stroke-width="1" />
+          <line x1="635" y1="164.0" x2="645" y2="164.0" stroke="rgba(244,241,234,0.68)" stroke-width="1" />
+          <rect x="590" y="95" width="100" height="29" fill="#0b0b0f" />
+          <text x="640" y="107" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9" font-weight="600" fill="#f4f1ea">+51.4 &deg;C</text>
+          <text x="640" y="119" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.5" letter-spacing="0.08em" fill="rgba(244,241,234,0.58)">SAFETY MARGIN</text>
+
+          <!-- Nominal Trace Before Excursion (06:15 to 06:20) -->
+          <polyline points="84,195.4 210.4,195.4" fill="none" stroke="#f4f1ea" stroke-width="2" />
+
+          <!-- Excursion Trace (-196.0 °C -> -181.4 °C peak -> -196.0 °C recovery) -->
+          <polyline
+            points="210.4,195.4 260,187.6 336.8,175.4 412,166.8 463.2,164.0 510,168.5 540,184.2 564.3,195.4"
+            fill="none"
+            stroke="#ff2e17"
+            stroke-width="2.2"
+          />
+
+          <!-- Nominal Trace After Bypass Recovery (06:34 to 06:40) -->
+          <polyline points="564.3,195.4 716,195.4" fill="none" stroke="#f4f1ea" stroke-width="2" />
+
+          <!-- Key Event Nodes & Unobstructed Callouts -->
+          <rect x="207.4" y="192.4" width="6" height="6" fill="#ff2e17" />
+          <text x="202" y="185" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#ff2e17">V-07B STICK</text>
+
+          <rect x="460.2" y="161.0" width="6" height="6" fill="#ff2e17" />
+          <text x="454" y="155" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9" font-weight="600" fill="#ff2e17">PEAK -181.4 &deg;C</text>
+
+          <rect x="561.3" y="192.4" width="6" height="6" fill="#f4f1ea" />
+          <text x="572" y="185" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#f4f1ea">V-07R BYPASS LOCK</text>
+
+          <!-- X-Axis Baseline & UTC Timestamps -->
+          <line x1="84" y1="204" x2="716" y2="204" stroke="rgba(244,241,234,0.34)" stroke-width="1" />
+          <g font-family="SF Mono, Menlo, Consolas, monospace" font-size="9" fill="rgba(244,241,234,0.52)" text-anchor="middle">
+            <text x="84" y="222">06:15</text>
+            <text x="210.4" y="222" fill="#ff2e17" font-weight="600">06:20 UTC</text>
+            <text x="336.8" y="222">06:25</text>
+            <text x="463.2" y="222">06:30</text>
+            <text x="564.3" y="222" fill="#f4f1ea" font-weight="600">06:34 UTC</text>
+            <text x="716" y="222">06:40</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         BAND 4: Biochemical & Cryo-Chamber Assay Split Bench (Warm Paper)
+         ========================================================================= -->
+    <section class="assay-band" aria-labelledby="heading-assay">
+      <div class="band-masthead">
+        <div>
+          <div class="band-kicker">LABORATORY BENCH &middot; FIVE-SAMPLE ASSAY MATRIX &amp; THRESHOLD SCATTER</div>
+          <h2 id="heading-assay" class="band-title">Biochemical &amp; Cryo-Chamber Assay Matrix</h2>
+        </div>
+        <div class="band-calibration-note">
+          Includes sterile chamber ambient blank (<code>SB07-CTRL</code>; CO₂ &lt; 410 ppm). Exact SI units preserved across mass (mg), buffer (mL), and photon flux (&micro;mol/m&sup2;/s).
+        </div>
+      </div>
+
+      <div class="assay-bench">
+        <!-- Left Region: Full 5-Sample Assay Matrix -->
+        <div class="assay-table-region">
+          <table class="biochem-matrix">
+            <thead>
+              <tr>
+                <th scope="col">SAMPLE<span class="th-unit">ID</span></th>
+                <th scope="col">ACCESSION<span class="th-unit">REF</span></th>
+                <th scope="col">MASS<span class="th-unit">(mg)</span></th>
+                <th scope="col">BUFFER<span class="th-unit">(mL)</span></th>
+                <th scope="col">LIGHT<span class="th-unit">(&micro;mol/m&sup2;/s)</span></th>
+                <th scope="col">pH<span class="th-unit">&nbsp;</span></th>
+                <th scope="col">VIABILITY<span class="th-unit">(%)</span></th>
+                <th scope="col">ASSAY FINDING<span class="th-unit">BENCH RECORD</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SB07-A1</td>
+                <td>ACC-0194</td>
+                <td>420</td>
+                <td>2.5</td>
+                <td>45</td>
+                <td>6.80</td>
+                <td>96.4</td>
+                <td>Benchmark cryo stability</td>
+              </tr>
+              <tr>
+                <td>SB07-A2</td>
+                <td>ACC-0412</td>
+                <td>1,850</td>
+                <td>5.0</td>
+                <td>60</td>
+                <td>6.65</td>
+                <td>91.2</td>
+                <td>Minor endosperm micro-crack</td>
+              </tr>
+              <tr>
+                <td>SB07-A3</td>
+                <td>ACC-0778</td>
+                <td>115</td>
+                <td>0.4</td>
+                <td>35</td>
+                <td>6.40</td>
+                <td>88.5</td>
+                <td>GA₃ dormancy release passed</td>
+              </tr>
+              <tr class="row-flagged">
+                <td>SB07-A4</td>
+                <td>ACC-1103</td>
+                <td>260</td>
+                <td>1.2</td>
+                <td>40</td>
+                <td class="val-ph">6.12</td>
+                <td class="val-viability">74.0</td>
+                <td>Moisture ingress; schedule regen</td>
+              </tr>
+              <tr class="row-control">
+                <td>SB07-CTRL</td>
+                <td>Ambient Blank</td>
+                <td>0</td>
+                <td>2.5</td>
+                <td>0</td>
+                <td>7.00</td>
+                <td>0.0</td>
+                <td>Sterile chamber CO₂ &lt; 410 ppm</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="matrix-footnote">
+            <span><strong>SB07-A4 (ACC-1103):</strong> pH 6.12 &amp; 74.0% viability correlate with 6.7% moisture ingress (Sleeve B3).</span>
+            <span>CONTROL: SB07-CTRL DOUBLE-RULED BLANK</span>
+          </div>
+        </div>
+
+        <!-- Right Region: 2D Viability vs. Moisture Threshold Scatter Quadrant -->
+        <div class="scatter-region">
+          <div>
+            <div class="scatter-head">
+              <span>FIG. 03 &middot; VIABILITY &times; MOISTURE</span>
+              <span>(%) vs (%)</span>
+            </div>
+
+            <svg class="scatter-svg" viewBox="0 0 360 306" role="img" aria-label="Two-dimensional scatter quadrant plotting seed moisture percentage from 2.5 to 7.5 percent against germination viability from 65 to 100 percent, showing ACC-0194, ACC-0412, and ACC-0778 above the 85 percent threshold and ACC-1103 isolated at 6.7 percent moisture and 74.0 percent viability in the regeneration zone">
+              <!-- Below-85% Regeneration Alert Zone (y = 130.9 to 268.0) -->
+              <rect x="54" y="130.9" width="280" height="137.1" fill="rgba(255,46,23,0.045)" />
+
+              <!-- Grid Hairlines -->
+              <g stroke="rgba(17,17,20,0.10)" stroke-width="1">
+                <!-- Y-grid: 100%=28, 90%=96.6, 80%=165.1, 70%=233.7, 65%=268 -->
+                <line x1="54" y1="28" x2="334" y2="28" />
+                <line x1="54" y1="96.6" x2="334" y2="96.6" />
+                <line x1="54" y1="165.1" x2="334" y2="165.1" />
+                <line x1="54" y1="233.7" x2="334" y2="233.7" />
+                <!-- X-grid: 3%=82, 4%=138, 5%=194, 6%=250, 7%=306 -->
+                <line x1="82" y1="28" x2="82" y2="268" />
+                <line x1="138" y1="28" x2="138" y2="268" />
+                <line x1="194" y1="28" x2="194" y2="268" />
+                <line x1="250" y1="28" x2="250" y2="268" />
+                <line x1="306" y1="28" x2="306" y2="268" />
+              </g>
+
+              <!-- Primary Axes -->
+              <line x1="54" y1="28" x2="54" y2="268" stroke="rgba(17,17,20,0.72)" stroke-width="1" />
+              <line x1="54" y1="268" x2="334" y2="268" stroke="rgba(17,17,20,0.72)" stroke-width="1" />
+
+              <!-- 85% Regeneration Threshold Line (y = 130.9) -->
+              <line x1="54" y1="130.9" x2="334" y2="130.9" stroke="#ff2e17" stroke-width="1.3" stroke-dasharray="5 3" />
+              <text x="62" y="145" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8" font-weight="600" letter-spacing="0.06em" fill="#ff2e17">REGENERATION ZONE (&lt; 85%)</text>
+
+              <!-- Y-Axis Ticks & Labels -->
+              <g font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" fill="#6c6a63" text-anchor="end">
+                <text x="46" y="31">100%</text>
+                <text x="46" y="99.6">90%</text>
+                <text x="46" y="133.9" fill="#ff2e17" font-weight="600">85%</text>
+                <text x="46" y="168.1">80%</text>
+                <text x="46" y="236.7">70%</text>
+              </g>
+
+              <!-- X-Axis Ticks & Labels (Moisture 2.5% to 7.5%: x = 54 + (M - 2.5) * 56) -->
+              <g font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" fill="#6c6a63" text-anchor="middle">
+                <text x="82" y="284">3%</text>
+                <text x="138" y="284">4%</text>
+                <text x="194" y="284">5%</text>
+                <text x="250" y="284">6%</text>
+                <text x="306" y="284">7%</text>
+                <text x="194" y="300" font-size="8" letter-spacing="0.1em" fill="#111114">SEED MOISTURE CONTENT (%)</text>
+              </g>
+
+              <!-- Data Point 1: ACC-0194 (4.8%, 96.4%) -> x = 182.8, y = 52.7 -->
+              <rect x="179.3" y="49.2" width="7" height="7" fill="#111114" />
+              <text x="192" y="52" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#111114">ACC-0194</text>
+              <text x="192" y="63" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8" fill="#6c6a63">96.4% &middot; 4.8%</text>
+
+              <!-- Data Point 2: ACC-0412 (5.1%, 91.2%) -> x = 199.6, y = 88.3 -->
+              <rect x="196.1" y="84.8" width="7" height="7" fill="#111114" />
+              <text x="209" y="87.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#111114">ACC-0412</text>
+              <text x="209" y="98.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8" fill="#6c6a63">91.2% &middot; 5.1%</text>
+
+              <!-- Data Point 3: ACC-0778 (3.9%, 88.5%) -> x = 132.4, y = 106.9 -->
+              <rect x="128.9" y="103.4" width="7" height="7" fill="#111114" />
+              <text x="123" y="105" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#111114">ACC-0778</text>
+              <text x="123" y="116" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8" fill="#6c6a63">88.5% &middot; 3.9%</text>
+
+              <!-- Data Point 4: ACC-1103 (6.7%, 74.0%) -> x = 289.2, y = 206.3 (FLAGGED) -->
+              <line x1="289.2" y1="130.9" x2="289.2" y2="206.3" stroke="rgba(255,46,23,0.35)" stroke-width="1" stroke-dasharray="2 2" />
+              <rect x="284.7" y="201.8" width="9" height="9" fill="#ff2e17" />
+              <text x="277" y="204.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9" font-weight="600" fill="#ff2e17">ACC-1103</text>
+              <text x="277" y="216" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8" fill="#ff2e17">74.0% &middot; 6.7% (REGEN)</text>
+            </svg>
+          </div>
+
+          <div class="scatter-caption">
+            All three nominal accessions hold 3.9&ndash;5.1% seed moisture above 85% viability; ACC-1103 deviates +1.6 pp above the nominal moisture envelope.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       BAND 5: Paper-Grounded Double-Rule Dual-Key Certificate Sign-Off
+       ========================================================================= -->
+  <footer class="certificate-closure" aria-label="Vault custody sign-off and audit seal">
+    <div class="attestation-block">
+      <div class="attestation-title">Vault Custody Sign-Off &amp; Periodic Viability Attestation</div>
+      <div class="attestation-row">
+        <div>
+          <div class="att-k">REGISTRY CUSTODY</div>
+          <div class="att-v">Nordic Cryo-Genetic Archive &middot; Dual-Key Signed</div>
+        </div>
+        <div>
+          <div class="att-k">LEAD CURATOR</div>
+          <div class="att-v">Dr. Henrik Solberg</div>
+        </div>
+        <div>
+          <div class="att-k">STANDARD &amp; DATE</div>
+          <div class="att-v">FAO Genebank Rev. 2024 &middot; <span class="nowrap">2026-12-04 UTC</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seal-block">
+      <div class="seal-top">
+        <span>AUDIT SEAL HASH</span>
+        <span class="dual-key">DUAL-KEY SIGNED</span>
+      </div>
+      <div class="seal-hash">SB07-2026-12-04-7C2E</div>
+      <div class="seal-foot">SVALBARD BAY 07 &middot; 78&deg;14.1'N, 15&deg;29.5'E &middot; <span class="nowrap">130 m a.s.l.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UnMold"
+  short_description: "Keep visual taste from references without cloning old layouts or motifs"
+  default_prompt: "Use $unmold to extract visual grammar from my reference, ban the old layout mold, and build or audit a fresh design."

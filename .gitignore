@@ -1,0 +1,8 @@
+.DS_Store
+UnMold-notes/
+experiment/blind/
+experiment/round02/blind/
+experiment/true-renders/
+experiment/arm-*/render-*.png
+experiment/reference/monolith-full.png
+experiment/reference/monolith-fold.png

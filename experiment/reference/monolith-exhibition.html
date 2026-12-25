@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MONOLITH // 构形 — Atelier Kinetic Zurich 2026</title>
+  <style>
+    :root {
+      --obsidian: #07070a;
+      --paper: #f4f1ea;
+      --ink: #111114;
+      --muted: #6c6a63;
+      --rule-dark: rgba(244, 241, 234, 0.16);
+      --rule-light: rgba(17, 17, 20, 0.16);
+      --vermilion: #ff2e17;
+      --mono: "SF Mono", "Menlo", "Consolas", monospace;
+      --display: "Helvetica Neue", "Arial Narrow", "Helvetica", sans-serif;
+      --serif: "Didot", "Bodoni 72", "Georgia", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--paper);
+      font-family: var(--display);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Band 1: 3-column metadata top bar */
+    header.topbar {
+      border-bottom: 1px solid var(--rule-dark);
+      padding: 18px 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.72);
+    }
+
+    .topbar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+    }
+
+    .topbar-grid > div:nth-child(2) { text-align: center; }
+    .topbar-grid > div:nth-child(3) { text-align: right; color: var(--vermilion); }
+
+    /* Band 2: Centered monumental hero with fluted louvers, L-brackets, circular stamp */
+    section.hero {
+      padding: 92px 0 104px;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .monument-frame {
+      position: relative;
+      padding: 86px 56px 76px;
+      text-align: center;
+      overflow: hidden;
+      background: #0b0b0f;
+      border: 1px solid var(--rule-dark);
+    }
+
+    /* Signature Prop 1: 9 vertical fluted glass louver strips */
+    .fluted-louvers {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .fluted-louvers span {
+      border-right: 1px solid rgba(244, 241, 234, 0.08);
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 48%, rgba(255,255,255,0.025) 100%);
+    }
+
+    /* Signature Prop 2: 4 red L-shaped viewfinder corner brackets */
+    .bracket {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--vermilion);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .bracket.tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
+    .bracket.tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
+    .bracket.bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
+    .bracket.br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
+
+    /* Signature Prop 3: Circular exhibition stamp seal */
+    .stamp-seal {
+      position: absolute;
+      top: 32px;
+      right: 38px;
+      width: 88px;
+      height: 88px;
+      border: 1px solid rgba(244, 241, 234, 0.45);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: rgba(7, 7, 10, 0.85);
+    }
+
+    .stamp-seal strong {
+      font-size: 13px;
+      color: var(--vermilion);
+      margin: 2px 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.68);
+      margin-bottom: 24px;
+    }
+
+    /* Signature Prop 4: // slash-separated bilingual headline lockup */
+    h1.lockup {
+      font-size: 86px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.96;
+      margin-bottom: 24px;
+    }
+
+    h1.lockup .slash {
+      color: var(--vermilion);
+      font-weight: 300;
+      margin: 0 12px;
+    }
+
+    h1.lockup .cn {
+      font-family: var(--serif);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      max-width: 540px;
+      margin: 0 auto 40px;
+      font-size: 16px;
+      color: rgba(244, 241, 234, 0.78);
+    }
+
+    .cta-pair {
+      display: inline-flex;
+      gap: 14px;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 13px 26px;
+      border: 1px solid var(--paper);
+      text-decoration: none;
+      color: var(--paper);
+      background: transparent;
+    }
+
+    .btn.primary {
+      background: var(--paper);
+      color: var(--obsidian);
+    }
+
+    /* Band 3: Paper-white polarity flip with 3-column exhibit card grid */
+    section.exhibits {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 16px;
+      margin-bottom: 48px;
+    }
+
+    .section-head h2 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .section-head span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .exhibit-card {
+      border: 1px solid var(--rule-light);
+      padding: 28px 24px 30px;
+      background: #faf8f3;
+    }
+
+    .card-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--vermilion);
+      margin-bottom: 28px;
+    }
+
+    .exhibit-card h3 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .exhibit-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Band 4: 50/50 split curator quote + technical spec table */
+    section.curator {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 88px 0 104px;
+    }
+
+    .split-50 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    blockquote {
+      font-family: var(--serif);
+      font-size: 32px;
+      line-height: 1.26;
+      letter-spacing: -0.01em;
+      border-left: 2px solid var(--vermilion);
+      padding-left: 24px;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 22px;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    table.specs {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    table.specs tr {
+      border-top: 1px solid var(--rule-light);
+    }
+
+    table.specs tr:last-child {
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    table.specs th {
+      text-align: left;
+      padding: 12px 0;
+      font-weight: 400;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      width: 44%;
+    }
+
+    table.specs td {
+      text-align: right;
+      padding: 12px 0;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Band 5: Centered dark minimalist footer */
+    footer {
+      background: var(--obsidian);
+      color: rgba(244, 241, 234, 0.56);
+      padding: 44px 0;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-grid">
+      <div>ATELIER KINETIC · ZURICH</div>
+      <div>HALL 04 · OPTICAL ARCHITECTURE</div>
+      <div>OPEN DAILY 10:00 — 19:00</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="monument-frame">
+        <div class="fluted-louvers" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span class="bracket tl" aria-hidden="true"></span>
+        <span class="bracket tr" aria-hidden="true"></span>
+        <span class="bracket bl" aria-hidden="true"></span>
+        <span class="bracket br" aria-hidden="true"></span>
+        <div class="stamp-seal" aria-hidden="true">
+          <span>ZURICH</span>
+          <strong>2026</strong>
+          <span>KINETIC</span>
+        </div>
+        <div class="hero-inner">
+          <div class="eyebrow">EXHIBITION NO. 04 · OCT 12 — NOV 30</div>
+          <h1 class="lockup">MONOLITH<span class="slash">//</span><span class="cn">构形</span></h1>
+          <p class="hero-lead">Architectural fluted glass, spectral dispersion, and cast concrete studies examining how calibrated surface geometry bends daylight without digital projection.</p>
+          <div class="cta-pair">
+            <a class="btn primary" href="#exhibits">BOOK ENTRY</a>
+            <a class="btn" href="#specs">CATALOGUE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exhibits" class="exhibits">
+    <div class="container">
+      <div class="section-head">
+        <h2>Selected Plates</h2>
+        <span>INDEX 01 — 03 · SCALE 1:1</span>
+      </div>
+      <div class="card-grid">
+        <article class="exhibit-card">
+          <div class="card-num">01 / GLASS</div>
+          <h3>CAUCHY LOUVER</h3>
+          <p>Nine-millimeter kiln-cast borosilicate ribs splitting collimated daylight into sharp chromatic edges across matte plaster.</p>
+        </article>
+        <article class="exhibit-card">
+          <div class="card-num">02 / STONE</div>
+          <h3>SLAB APERTURE</h3>
+          <p>Dry-stacked basalt lintels milled to 0.4 mm tolerances, turning midday glare into a moving 12-degree shadow dial.</p>
+        </article>
+        <article class="exhibit-card">
+          <div class="card-num">03 / LIGHT</div>
+          <h3>ZERO CHAMBER</h3>
+          <p>An unlit acoustic vestibule calibrated to 18 dB noise floor so visitors perceive refraction solely through peripheral contrast.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs" class="curator">
+    <div class="container split-50">
+      <blockquote>
+        “Precision is not decoration. When every extraneous curve is removed, a single millimeter of glass rib carries the entire weight of the room.”
+        <cite>— LUKAS VOGEL, CHIEF CURATOR</cite>
+      </blockquote>
+      <table class="specs">
+        <tr><th>Venue</th><td>Limmatquai Pavilion 04, Zurich</td></tr>
+        <tr><th>Glass Index</th><td>Borosilicate n = 1.473</td></tr>
+        <tr><th>Panel Pitch</th><td>12.0 mm fluted rib</td></tr>
+        <tr><th>Ambient Lux</th><td>42 lx controlled skylight</td></tr>
+        <tr><th>Catalogue</th><td>144 pp · Swiss bound · CHF 48</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">ATELIER KINETIC ARCHIVE · MONOLITH // 构形 · ZURICH 2026</div>
+  </footer>
+</body>
+</html>
