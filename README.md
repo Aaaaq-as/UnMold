@@ -1,10 +1,10 @@
-# UnMold · 0.2.0
+# UnMold · 0.2.1
 
 **Keep the taste. Break the mold.**
 
 UnMold is a lightweight bilingual Agent Skill that solves the *second-order* AI design failure: once you give an AI a reference you love (or your own previous hit works), it either clones the old layout and swaps the words ("reskinned mold") — or when building Piece 3 in a series, dodges Piece 1 only to recycle Piece 2's shell and micro-patterns.
 
-UnMold forces every reference to split into **KEEP (observable taste grammar)** and a **cumulative KILL list (banned skeletons, props, and micro-patterns across all prior pieces)**, then enforces a **4-Axis Mold Collision Gate**, domain-case protection (no `mM -> MM` uppercase corruption), and a viewport-locked render honesty gate.
+UnMold splits references into **KEEP (observable taste grammar, max 7 rules)** and a **per-piece cumulative KILL ledger (banned topology, spatial frame, props, and copy cadence per prior piece)**, then enforces a **4-Axis Mold Collision Gate** alongside separate **universal delivery checks**: domain-case & data honesty (no `mM -> MM`, no fabricated timestamps or unlabeled synthetic curves) and viewport-locked render verification.
 
 English · [简体中文](README.zh-CN.md)
 
@@ -28,7 +28,16 @@ Once installed, paste any of the prompts below into an agent session (or ask you
 
 ## Portable, zero dependencies
 
-Copy the entire [skills/unmold](skills/unmold/) folder (including `references/` and `agents/`) into your agent host's skill directory (Antigravity, Codex, Claude Code, Cursor, etc.), or unzip [site/unmold-0.2.0.zip](site/unmold-0.2.0.zip).
+Copy the entire [skills/unmold](skills/unmold/) folder (including `references/` and `agents/`) into your agent host's skill directory (Antigravity, Codex, Claude Code, Cursor, etc.), or unzip [site/unmold-0.2.1.zip](site/unmold-0.2.1.zip).
+
+```bash
+# First-time install (target folder does not exist yet)
+mkdir -p ~/.gemini/config/skills
+cp -R skills/unmold ~/.gemini/config/skills/unmold
+
+# Clean upgrade (replace existing folder so macOS cp -R never creates unmold/unmold/SKILL.md)
+rm -rf ~/.gemini/config/skills/unmold && cp -R skills/unmold ~/.gemini/config/skills/unmold
+```
 
 - No runtime scripts, external packages, or background services.
 - Works across web pages, slide decks, posters, social cards, and motion storyboards.
@@ -48,7 +57,7 @@ Default replies are in English. Type `$unmold 用中文回答` to switch to Simp
 | **Arm C · `UnMold 0.1.0`** | 4.5 | **4.0** (4 Clear) | `Pass` | Only 4/4 clear sweep, `0` JS, `1,719px` compact render (post-hoc CDP audit also cleared a tall-window harness artifact and caught a `46px` `768px`-screen rail overflow + shared SI uppercase bug -> fixed in `0.1.1`/`0.2.0`) |
 
 ### Experiment 02 · Multi-Piece Series (`UnMold 0.2.0`, Dodging BOTH Piece 1 & Piece 2 -> Svalbard Cryo Seed Vault)
-Zero-confound benchmark: true viewport-locked CDP captures (`1440×900` + `1366×768`), live DOM SI-unit & zero-script automated gates (both arms 4/4 auto-pass), blind judge scored against **both** prior pieces:
+Single-run workflow comparison on one model family using true viewport-locked CDP captures (`1440×900` + `1366×768`), automated SI-unit & zero-script checks (both arms 4/4 auto-pass), and a blind judge scoring against **both** prior pieces. Note that `Arm C2` followed UnMold's full workflow (including a pre-delivery render self-check), whereas `Arm B2` did not self-render, so the `+1.85` margin reflects the full end-to-end workflow on this sample rather than a prompt-only delta; see the formal 4-axis mapping & data-honesty postscript in [Experiment 02](experiment/round02/REPORT.md):
 
 | Arm | Taste (0–5) | Dual-Mold Anti-Clone (0–4) | Total (0–9) | Verdict | Key takeaway |
 |---|---:|---:|---:|---|---|
@@ -59,10 +68,10 @@ Read both verbatim reports ([Experiment 01](experiment/REPORT.md) · [Experiment
 
 ## How we judge if it works
 
-A design skill should prove itself visually, not with adjectives. UnMold is built to be checked on real viewport-locked renders:
-1. Does the new work preserve measurable **KEEP** rules without breaking domain semantics (like SI unit casing)?
-2. Does it pass the **4-Axis Mold Collision Check** against **every** prior piece in the series (`<= 1` colliding axis, `0` recycled signature props)?
-3. When compared blind against realistic human prompts under equal technical constraints, does it eliminate hidden shell/micro-pattern leaks and visual defects?
+A design skill should prove itself visually, not with adjectives. UnMold separates **aesthetic/mold judgment** from **universal delivery & evidence checks**:
+1. **Taste & Mold (Mutually Exclusive 2×2)**: Does the new work preserve observable **KEEP** rules AND pass the **4-Axis Mold Collision Check** against **every individual inspected prior piece** (`<= 1` colliding axis per piece, `0` unauthorized literal signature props)?
+2. **Compliance & Data Honesty**: Does it honor brief constraints (`0` unauthorized scripts), exact SI/chemical casing, and data honesty (no fabricated timestamps, quotes, or unlabeled synthetic curves)?
+3. **Evidence Status**: Was the verdict checked on real viewport-locked renders (`Verified Render`), or only markup/partial views (`Provisional`)?
 
 See [Audit Rubric](skills/unmold/references/audit-rubric.md) and [Record Rules](skills/unmold/references/records.md).
 

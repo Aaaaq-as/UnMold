@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UnMold · 0.2.0 — Keep the taste. Break the mold.</title>
+  <title>UnMold · 0.2.1 — Keep the taste. Break the mold.</title>
   <style>
     :root {
       --chalk: #f3f0e8;
@@ -26,7 +26,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       background: var(--chalk);
@@ -34,12 +34,20 @@
       font-family: var(--sans);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     a { color: inherit; }
 
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--cut);
+      outline-offset: 2px;
+    }
+
     .wrap {
       max-width: 1280px;
+      width: 100%;
       margin: 0 auto;
       padding: 0 36px;
     }
@@ -56,8 +64,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 54px;
-      gap: 24px;
+      min-height: 54px;
+      padding: 10px 0;
+      gap: 12px 24px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -65,6 +75,7 @@
       align-items: baseline;
       gap: 10px;
       text-decoration: none;
+      min-width: 0;
     }
 
     .brand-name {
@@ -83,15 +94,29 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 22px;
+      justify-content: flex-end;
+      gap: 10px 20px;
+      flex-wrap: wrap;
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: 0.08em;
+      max-width: 100%;
     }
 
-    .nav-links { display: flex; gap: 20px; }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
     .nav-links a { text-decoration: none; color: var(--muted); padding: 4px 0; }
     .nav-links a:hover { color: var(--ink); }
+
+    .nav-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .lang-toggle { display: inline-flex; border: 1px solid var(--rule-strong); }
 
@@ -113,11 +138,12 @@
       color: var(--chalk);
       padding: 6px 12px;
       border: 1px solid var(--ink);
+      white-space: nowrap;
     }
 
     .dl-link:hover { background: var(--cut); border-color: var(--cut); }
 
-    /* Opener: 7:5 Asymmetric Editorial + Grammar/Mold Cut Schematic */
+    /* Opener: 7:5 Asymmetric Editorial + Grammar/Delivery/Mold Cut Schematic */
     .opener {
       padding: 62px 0 56px;
       border-bottom: 1px solid var(--rule-strong);
@@ -125,9 +151,20 @@
 
     .opener-grid {
       display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: 56px;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 48px;
       align-items: end;
+    }
+
+    .opener-grid > *,
+    .bench-head > *,
+    .compare-grid > *,
+    .readout-grid > *,
+    .sec-head > *,
+    .ledger-row > *,
+    .honesty-strip > *,
+    .install-grid > * {
+      min-width: 0;
     }
 
     .kicker {
@@ -139,10 +176,10 @@
     }
 
     h1.headline {
-      font-size: 72px;
+      font-size: clamp(38px, 6.2vw, 72px);
       font-weight: 700;
       letter-spacing: -0.04em;
-      line-height: 0.94;
+      line-height: 0.96;
       margin-bottom: 24px;
       max-width: 680px;
     }
@@ -165,7 +202,7 @@
     .opener-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 12px 22px;
       padding-top: 18px;
       border-top: 1px solid var(--rule);
       font-family: var(--mono);
@@ -176,26 +213,35 @@
 
     .opener-meta strong { color: var(--ink); font-weight: 600; }
 
-    .schematic { background: var(--paper); border: 1px solid var(--rule-strong); }
-    .schematic-half { padding: 20px 22px; }
+    .schematic { background: var(--paper); border: 1px solid var(--rule-strong); min-width: 0; }
+    .schematic-half { padding: 18px 20px; }
+
+    .schematic-delivery {
+      padding: 14px 20px;
+      border-top: 1px solid var(--rule);
+      background: #f5f2e9;
+    }
 
     .schematic-tag {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       margin-bottom: 12px;
     }
 
     .tag-keep { color: var(--ok); font-weight: 700; }
+    .tag-delivery { color: var(--ink); font-weight: 700; }
     .tag-kill { color: var(--cut); font-weight: 700; }
 
     .schematic-list {
       list-style: none;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px 18px;
       font-size: 13px;
       color: #2b2b30;
@@ -216,13 +262,15 @@
     .cut-seam {
       border-top: 1px dashed var(--cut);
       background: rgba(255, 46, 23, 0.05);
-      padding: 7px 22px;
+      padding: 7px 20px;
       font-family: var(--mono);
       font-size: 10.5px;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       color: var(--cut);
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
     }
 
     .schematic-half.kill-zone { background: #efeae0; }
@@ -242,8 +290,8 @@
 
     .bench-head {
       display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: 40px;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 36px;
       align-items: end;
       margin-bottom: 24px;
     }
@@ -257,10 +305,10 @@
     }
 
     .bench h2 {
-      font-size: 36px;
+      font-size: clamp(26px, 3.2vw, 36px);
       font-weight: 600;
       letter-spacing: -0.025em;
-      line-height: 1.08;
+      line-height: 1.1;
     }
 
     .bench-desc { font-size: 14px; color: var(--chalk-muted); line-height: 1.6; }
@@ -268,7 +316,7 @@
     /* Round Switcher */
     .round-bar {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
@@ -276,12 +324,14 @@
     .round-btn {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.08em;
-      padding: 9px 16px;
+      letter-spacing: 0.06em;
+      padding: 9px 14px;
       border: 1px solid var(--rule-dark);
       background: transparent;
       color: var(--chalk-muted);
       cursor: pointer;
+      text-align: left;
+      max-width: 100%;
     }
 
     .round-btn.active {
@@ -298,8 +348,8 @@
       margin-bottom: 22px;
     }
 
-    .arm-bar.cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .arm-bar.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .arm-bar.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .arm-bar.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .arm-tab {
       background: transparent;
@@ -312,6 +362,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
 
     .arm-tab:last-child { border-right: 0; }
@@ -326,7 +377,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: 0.06em;
@@ -337,7 +389,7 @@
     .verdict-chip {
       font-family: var(--mono);
       font-size: 10px;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       padding: 2px 6px;
       border: 1px solid currentColor;
       white-space: nowrap;
@@ -349,35 +401,107 @@
 
     .compare-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       margin-bottom: 22px;
     }
 
-    .specimen-pane { border: 1px solid var(--rule-dark); background: #060608; }
+    .specimen-pane {
+      border: 1px solid var(--rule-dark);
+      background: #060608;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
 
     .pane-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 8px 12px;
       padding: 10px 14px;
       border-bottom: 1px solid var(--rule-dark);
       font-family: var(--mono);
       font-size: 11px;
       color: var(--chalk-muted);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
-    .pane-bar strong { color: var(--chalk); font-weight: 600; white-space: nowrap; }
-    .pane-bar span { white-space: nowrap; }
+    .pane-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
 
-    .pane-img-wrap { aspect-ratio: 16 / 10; overflow: hidden; background: #050507; }
-    .pane-img-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .pane-bar strong { color: var(--chalk); font-weight: 600; overflow-wrap: anywhere; }
+    .pane-bar span { overflow-wrap: anywhere; }
+
+    .pane-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prior-switch {
+      display: inline-flex;
+      border: 1px solid var(--rule-dark);
+    }
+
+    .prior-switch[hidden] { display: none; }
+
+    .prior-btn,
+    .zoom-btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border: 0;
+      background: transparent;
+      color: var(--chalk-muted);
+      cursor: pointer;
+    }
+
+    .prior-btn.active {
+      background: var(--chalk);
+      color: var(--carbon);
+      font-weight: 600;
+    }
+
+    .zoom-btn {
+      border: 1px solid var(--rule-dark);
+      color: var(--chalk);
+    }
+
+    .zoom-btn:hover {
+      border-color: var(--chalk);
+      background: rgba(243, 240, 232, 0.08);
+    }
+
+    .pane-img-btn {
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: #050507;
+      cursor: zoom-in;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .pane-img-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
 
     .readout-grid {
       display: grid;
-      grid-template-columns: 5fr 7fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       border: 1px solid var(--rule-dark);
       background: var(--carbon-2);
     }
@@ -386,12 +510,12 @@
       padding: 18px 22px;
       border-right: 1px solid var(--rule-dark);
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px 20px;
     }
 
-    .axis-item { border-top: 1px solid var(--rule-dark); padding-top: 8px; }
-    .axis-label { font-family: var(--mono); font-size: 10.5px; color: var(--chalk-muted); letter-spacing: 0.07em; margin-bottom: 3px; }
+    .axis-item { border-top: 1px solid var(--rule-dark); padding-top: 8px; min-width: 0; }
+    .axis-label { font-family: var(--mono); font-size: 10.5px; color: var(--chalk-muted); letter-spacing: 0.06em; margin-bottom: 3px; }
     .axis-val { font-family: var(--mono); font-size: 12px; font-weight: 600; }
 
     .st-clear { color: var(--ok-dark); }
@@ -407,19 +531,19 @@
 
     .sec-head {
       display: grid;
-      grid-template-columns: 4fr 8fr;
-      gap: 40px;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 36px;
       margin-bottom: 32px;
       align-items: baseline;
     }
 
-    .sec-head h2 { font-size: 32px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; }
     .sec-head p { font-size: 15px; color: var(--muted); max-width: 640px; }
 
     .ledger-row {
       display: grid;
-      grid-template-columns: 220px 1fr 120px;
-      gap: 28px;
+      grid-template-columns: 220px minmax(0, 1fr) 144px;
+      gap: 24px;
       padding: 24px 0;
       border-top: 1px solid var(--rule);
       align-items: start;
@@ -439,12 +563,13 @@
       font-size: 12px;
       line-height: 1.55;
       color: var(--ink);
+      overflow-wrap: anywhere;
     }
 
     .copy-btn {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       padding: 9px 12px;
       border: 1px solid var(--rule-strong);
       background: transparent;
@@ -454,24 +579,47 @@
     }
 
     .copy-btn:hover { background: var(--ink); color: var(--chalk); }
+    .copy-btn.copy-fail { border-color: var(--cut); color: var(--cut); }
+    .copy-btn.copy-fail:hover { background: var(--cut); color: var(--chalk); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     /* Benchmark Tables */
     .tbl-sub {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--cut);
       margin: 0 0 10px;
     }
 
+    .table-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      margin-bottom: 24px;
+    }
+
     .score-table {
       width: 100%;
+      min-width: 680px;
       border-collapse: collapse;
       font-family: var(--mono);
       font-size: 12.5px;
-      margin-bottom: 24px;
       background: var(--paper);
-      border: 1px solid var(--rule-strong);
     }
 
     .score-table th, .score-table td {
@@ -480,6 +628,8 @@
       text-align: left;
       font-variant-numeric: tabular-nums;
     }
+
+    .score-table tbody tr:last-child td { border-bottom: 0; }
 
     .score-table th {
       font-size: 11px;
@@ -493,22 +643,23 @@
     .score-table td.num, .score-table th.num { text-align: right; white-space: nowrap; }
     .score-table tr.winner td { background: rgba(31, 122, 76, 0.06); font-weight: 600; }
 
-    .honesty-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .honesty-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .honesty-box { border: 1px solid var(--rule); background: var(--paper); padding: 20px 22px; }
     .honesty-box h3 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--cut); margin-bottom: 10px; }
     .honesty-box p { font-size: 14px; color: #2f2f35; line-height: 1.6; }
 
-    .install-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: start; }
+    .install-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px; align-items: start; }
 
     .code-block {
       background: var(--carbon);
       color: var(--chalk);
       padding: 18px 20px;
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.65;
       border: 1px solid var(--ink);
       overflow-x: auto;
+      max-width: 100%;
     }
 
     .install-notes { font-size: 14px; color: var(--muted); line-height: 1.65; }
@@ -523,20 +674,113 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px 18px;
     }
 
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 14px 18px; flex-wrap: wrap; }
     .footer-links a { text-decoration: none; }
     .footer-links a:hover { color: var(--ink); }
 
+    /* Full-Page Lightbox Modal */
+    dialog.zoom-modal {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--rule-dark);
+      background: var(--carbon);
+      color: var(--chalk);
+      width: min(94vw, 1380px);
+      max-height: 92vh;
+      overflow: hidden;
+    }
+
+    dialog.zoom-modal::backdrop {
+      background: rgba(5, 5, 8, 0.82);
+    }
+
+    .zoom-modal[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .zoom-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--rule-dark);
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+
+    .zoom-head strong { color: var(--chalk); overflow-wrap: anywhere; }
+
+    .zoom-close {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid var(--rule-dark);
+      background: transparent;
+      color: var(--chalk);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .zoom-close:hover { background: var(--cut); border-color: var(--cut); }
+
+    .zoom-body {
+      overflow: auto;
+      padding: 16px;
+      background: #050507;
+      flex: 1 1 auto;
+    }
+
+    .zoom-body img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1100px) {
+      .wrap { padding: 0 24px; }
+      .opener-grid { gap: 32px; }
+      .compare-grid { gap: 16px; }
+    }
+
     @media (max-width: 960px) {
-      .opener-grid, .bench-head, .compare-grid, .readout-grid, .sec-head, .honesty-strip, .install-grid { grid-template-columns: 1fr; }
-      .arm-bar.cols-2, .arm-bar.cols-3 { grid-template-columns: 1fr; }
+      .opener-grid, .bench-head, .compare-grid, .readout-grid, .sec-head, .honesty-strip, .install-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .arm-bar.cols-2, .arm-bar.cols-3 { grid-template-columns: minmax(0, 1fr); }
       .arm-tab { border-right: 0; border-bottom: 1px solid var(--rule-dark); }
+      .arm-tab:last-child { border-bottom: 0; }
       .axis-table { border-right: 0; border-bottom: 1px solid var(--rule-dark); }
-      .ledger-row { grid-template-columns: 1fr; }
-      h1.headline { font-size: 46px; }
+      .ledger-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 0 16px; }
+      .opener { padding: 38px 0 40px; }
+      .bench, .section { padding: 44px 0; }
+      .nav-right { width: 100%; justify-content: space-between; gap: 10px; }
+      .nav-links {
+        order: 2;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px 14px;
+        padding-top: 8px;
+        border-top: 1px solid var(--rule);
+      }
+      .nav-controls {
+        order: 1;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .schematic-list, .axis-table { grid-template-columns: minmax(0, 1fr); }
+      .judge-note, .axis-table { padding: 14px 16px; }
+      .code-block { padding: 14px; font-size: 11.5px; }
     }
   </style>
 </head>
@@ -545,20 +789,22 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#">
         <span class="brand-name">UNMOLD</span>
-        <span class="brand-ver">v0.2.0 · Agent Skill</span>
+        <span class="brand-ver">v0.2.1 · Agent Skill</span>
       </a>
       <div class="nav-right">
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Primary">
           <a href="#proof" data-i18n="navProof">Visual Proof</a>
           <a href="#workflow" data-i18n="navWorkflow">Workflow</a>
           <a href="#benchmark" data-i18n="navBench">Benchmarks</a>
           <a href="#install" data-i18n="navInstall">Install</a>
         </nav>
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button class="lang-btn active" type="button" data-lang="en">EN</button>
-          <button class="lang-btn" type="button" data-lang="zh">中文</button>
+        <div class="nav-controls">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button class="lang-btn active" type="button" data-lang="en">EN</button>
+            <button class="lang-btn" type="button" data-lang="zh">中文</button>
+          </div>
+          <a class="dl-link" href="unmold-0.2.1.zip" download data-i18n="navDownload">Download .zip</a>
         </div>
-        <a class="dl-link" href="unmold-0.2.0.zip" download data-i18n="navDownload">Download .zip</a>
       </div>
     </div>
   </header>
@@ -569,15 +815,15 @@
         <div>
           <div class="kicker" data-i18n="kicker">BILINGUAL AGENT SKILL · ZERO DEPENDENCIES · MIT</div>
           <h1 class="headline" data-i18n-html="headline">Keep the taste.<br><em>Break</em> the mold.</h1>
-          <p class="opener-lead" data-i18n="lead">Give an AI a reference you love — or a whole multi-piece series — without letting it turn your next subject into a text-swapped shell. UnMold splits transferable grammar from a cumulative KILL list and runs a 4-Axis Mold Collision Gate before building.</p>
+          <p class="opener-lead" data-i18n="lead">Give an AI a reference you love — or a whole multi-piece series — without letting it turn your next subject into a text-swapped shell. UnMold splits transferable grammar from a per-piece cumulative KILL ledger and enforces a 4-Axis Mold Collision Gate plus separate delivery &amp; data-honesty checks.</p>
           <div class="opener-meta">
             <span><strong data-i18n="meta1k">Format:</strong> SKILL.md + references</span>
             <span><strong data-i18n="meta2k">Round 01 (Single):</strong> 8.5/9 vs 4.5 naive</span>
-            <span><strong data-i18n="meta3k">Round 02 (Piece 3):</strong> 8.80/9 vs 6.95 short guard</span>
+            <span><strong data-i18n="meta3k">Round 02 (Workflow):</strong> 8.80/9 vs 6.95 short guard</span>
           </div>
         </div>
 
-        <aside class="schematic" aria-label="Grammar vs Cumulative Mold split diagram">
+        <aside class="schematic" aria-label="Grammar, Delivery Checks, and Cumulative Mold split diagram">
           <div class="schematic-half">
             <div class="schematic-tag">
               <span class="tag-keep" data-i18n="keepTag">KEEP · Taste Grammar (max 7 rules)</span>
@@ -588,17 +834,27 @@
               <li data-i18n="k2">Display / metadata type ratio</li>
               <li data-i18n="k3">High-density vs. void rhythm</li>
               <li data-i18n="k4">Observed optical / surface rules</li>
-              <li data-i18n="k5">Domain-safe SI / code casing</li>
-              <li data-i18n="k6">Viewport-locked render checks</li>
+            </ul>
+          </div>
+          <div class="schematic-delivery">
+            <div class="schematic-tag">
+              <span class="tag-delivery" data-i18n="delivTag">DELIVERY GATES · Universal Checks (Outside KEEP 7)</span>
+              <span>SEPARATE</span>
+            </div>
+            <ul class="schematic-list">
+              <li data-i18n="g1">Domain-safe SI / code casing</li>
+              <li data-i18n="g2">Data honesty (no invented points)</li>
+              <li data-i18n="g3">Brief &amp; zero-script compliance</li>
+              <li data-i18n="g4">Viewport-locked render verification</li>
             </ul>
           </div>
           <div class="cut-seam">
-            <span data-i18n="seamLeft">CUT LINE · MERGE ALL PRIOR PIECES BEFORE BUILDING</span>
+            <span data-i18n="seamLeft">CUT LINE · CHECK EACH PRIOR PIECE SEPARATELY</span>
             <span>4-AXIS GATE</span>
           </div>
           <div class="schematic-half kill-zone">
             <div class="schematic-tag">
-              <span class="tag-kill" data-i18n="killTag">KILL · Cumulative Mold (Piece 1 + Piece 2 + …)</span>
+              <span class="tag-kill" data-i18n="killTag">KILL · Per-Piece Cumulative Mold (Piece 1 + Piece 2 + …)</span>
               <span>DISCARDED</span>
             </div>
             <ul class="schematic-list">
@@ -619,12 +875,12 @@
             <div class="bench-kicker" data-i18n="benchKicker">BLIND VISUAL BENCHMARKS · TRUE 1440×900 CDP RENDERS</div>
             <h2 data-i18n="benchTitle">One studio taste. Three completely different bones.</h2>
           </div>
-          <p class="bench-desc" id="benchDesc">Round 02 tests the hardest real-world case: build Piece 3 (Svalbard Cryogenic Seed Vault Audit) while keeping the shared Swiss taste and dodging BOTH Piece 1 (Exhibition) and Piece 2 (Deep-Sea Log).</p>
+          <p class="bench-desc" id="benchDesc">Round 02 tests the real multi-piece pain point: build Piece 3 (Svalbard Cryogenic Seed Vault Audit) while keeping shared Swiss taste and simultaneously dodging BOTH Piece 1 (Exhibition) and Piece 2 (Deep-Sea Log).</p>
         </div>
 
         <div class="round-bar" role="tablist" aria-label="Experiment rounds">
-          <button class="round-btn active" type="button" data-round="r2" data-i18n="btnR2">Round 02 · Piece 3 Multi-Mold Series (8.80 vs 6.95)</button>
-          <button class="round-btn" type="button" data-round="r1" data-i18n="btnR1">Round 01 · Single-Piece Cross-Domain (8.5 vs 8.0 vs 4.5)</button>
+          <button class="round-btn active" type="button" role="tab" aria-selected="true" data-round="r2" data-i18n="btnR2">Round 02 · Piece 3 Multi-Mold Workflow (8.80 vs 6.95)</button>
+          <button class="round-btn" type="button" role="tab" aria-selected="false" data-round="r1" data-i18n="btnR1">Round 01 · Single-Piece Cross-Domain (8.5 vs 8.0 vs 4.5)</button>
         </div>
 
         <div class="arm-bar cols-2" id="armBar" role="tablist" aria-label="Experiment arms"></div>
@@ -632,21 +888,35 @@
         <div class="compare-grid">
           <figure class="specimen-pane">
             <figcaption class="pane-bar">
-              <strong id="leftLabel">PRIOR PIECE 2 · HADAL LOG 09</strong>
-              <span id="leftMeta">1440×900 · Dodged alongside Piece 1</span>
+              <div class="pane-title-group">
+                <strong id="leftLabel">PRIOR PIECE 2 · HADAL LOG 09</strong>
+                <span id="leftMeta">1440×900 · Dodged alongside Piece 1</span>
+              </div>
+              <div class="pane-tools">
+                <div class="prior-switch" id="priorSwitch" role="group" aria-label="Prior piece comparison">
+                  <button class="prior-btn active" type="button" data-prior="p2" data-i18n="priorP2">Piece 2</button>
+                  <button class="prior-btn" type="button" data-prior="p1" data-i18n="priorP1">Piece 1</button>
+                </div>
+                <button class="zoom-btn" type="button" id="leftZoomBtn" data-i18n="zoomBtn">Full page</button>
+              </div>
             </figcaption>
-            <div class="pane-img-wrap">
+            <button class="pane-img-btn" type="button" id="leftImgBtn" aria-label="Open full-page reference render">
               <img id="leftImg" src="assets/arm-c-fold.png" alt="Prior studio reference render" />
-            </div>
+            </button>
           </figure>
           <figure class="specimen-pane">
             <figcaption class="pane-bar">
-              <strong id="candLabel">ARM C2 · UnMold 0.2.0 (SVALBARD BAY 07)</strong>
-              <span id="candMeta">1440×900 · Blind ID: candidate-P</span>
+              <div class="pane-title-group">
+                <strong id="candLabel">ARM C2 · UnMold 0.2.0 (SVALBARD BAY 07)</strong>
+                <span id="candMeta">1440×900 · Blind ID: candidate-P</span>
+              </div>
+              <div class="pane-tools">
+                <button class="zoom-btn" type="button" id="candZoomBtn" data-i18n="zoomBtn">Full page</button>
+              </div>
             </figcaption>
-            <div class="pane-img-wrap">
+            <button class="pane-img-btn" type="button" id="candImgBtn" aria-label="Open full-page candidate render">
               <img id="candImg" src="assets/r2-arm-c2-fold.png" alt="Selected candidate render" />
-            </div>
+            </button>
           </figure>
         </div>
 
@@ -671,7 +941,7 @@
           </div>
           <div class="judge-note">
             <div class="judge-score-line" id="judgeScore">TASTE 4.80/5 · DUAL-MOLD 4.00/4 · AUTO GATES 4/4 · VERDICT: STRONG PASS</div>
-            <p class="judge-text" id="judgeText">Built a third full-bleed broadsheet + double-ruled paper certificate with 0 Piece-1 shell reversion, 0 Piece-2 micro-pattern leaks, 0 SVG text overlaps, and exact SI unit casing (mL, mg, µmol/m²/s, CO₂, N₂).</p>
+            <p class="judge-text" id="judgeText">Built a genuinely third full-bleed broadsheet + double-ruled paper certificate with 0 Piece-1 shell reversion, 0 Piece-2 micro-pattern leaks, 0 SVG text overlaps, and exact SI unit casing.</p>
           </div>
         </div>
       </div>
@@ -680,7 +950,7 @@
     <section id="workflow" class="section">
       <div class="wrap">
         <div class="sec-head">
-          <h2 data-i18n="wfTitle">Three entry modes. One cumulative gate.</h2>
+          <h2 data-i18n="wfTitle">Three entry modes. One per-piece gate.</h2>
           <p data-i18n="wfDesc">Copy any prompt below into an agent session after installing UnMold (or ask your assistant to read skills/unmold/SKILL.md directly).</p>
         </div>
 
@@ -690,8 +960,8 @@
             <div class="ledger-name" data-i18n="m1Title">Distill Taste DNA</div>
           </div>
           <div class="ledger-body">
-            <p data-i18n="m1Desc">Split 1–3 references into at most 7 checkable KEEP rules and an explicit cumulative KILL ban list, while noting what cannot be observed from static inputs.</p>
-            <div class="prompt-box" id="p1">$unmold Extract a Taste DNA from this reference screenshot. Give me at most 7 checkable KEEP grammar rules, list the KILL mold elements I must not reuse, and note anything you could not observe from a static image. Do not save anything yet.</div>
+            <p data-i18n="m1Desc">Split 1–3 references into at most 7 checkable KEEP rules and a per-piece KILL mold ledger, while noting what cannot be observed from static inputs.</p>
+            <div class="prompt-box" id="p1">$unmold Extract a Taste DNA from this reference screenshot. Give me at most 7 checkable KEEP grammar rules, build a per-piece KILL mold row I must not reuse, and note anything you could not observe from a static image. Do not save anything yet.</div>
           </div>
           <div><button class="copy-btn" type="button" data-copy="p1" data-i18n="copyBtn">Copy prompt</button></div>
         </div>
@@ -702,8 +972,8 @@
             <div class="ledger-name" data-i18n="m2Title">Same Taste, New Bones</div>
           </div>
           <div class="ledger-body">
-            <p data-i18n="m2Desc">Merge all prior pieces' molds into one cumulative KILL list, derive a subject-native seed, and pass the 4-Axis Gate + domain-casing pre-flight before building.</p>
-            <div class="prompt-box" id="p2">$unmold Using the Taste DNA above (merging Piece 1 and Piece 2 molds into one cumulative KILL list), design a cryogenic audit ledger page. Before writing HTML/CSS, propose a subject-native structural seed and run the 4-Axis Mold Collision Check against both prior pieces.</div>
+            <p data-i18n="m2Desc">Record each prior piece in its own KILL row, derive a subject-native seed, and pass the 4-Axis Gate + domain-casing &amp; data-honesty pre-flight before building.</p>
+            <div class="prompt-box" id="p2">$unmold Using the Taste DNA above (with Piece 1 and Piece 2 recorded as separate rows in the cumulative KILL ledger), design a cryogenic audit ledger page. Before writing HTML/CSS, propose a subject-native structural seed, run the 4-Axis Mold Collision Check against each prior piece, and label any schematic curves explicitly.</div>
           </div>
           <div><button class="copy-btn" type="button" data-copy="p2" data-i18n="copyBtn">Copy prompt</button></div>
         </div>
@@ -711,14 +981,15 @@
         <div class="ledger-row">
           <div>
             <div class="ledger-mode">MODE 03 · AUDIT</div>
-            <div class="ledger-name" data-i18n="m3Title">2×2 Reskin Diagnosis</div>
+            <div class="ledger-name" data-i18n="m3Title">Mutually Exclusive 2×2 Diagnosis</div>
           </div>
           <div class="ledger-body">
-            <p data-i18n="m3Desc">Classify an existing draft into Pass, Reskinned Mold, Taste Drift, or Both Broken with axis-by-axis evidence and minimal structural surgery.</p>
-            <div class="prompt-box" id="p3">$unmold Audit this draft against my previous two pages. Tell me whether it is Pass, Reskinned Mold, Taste Drift, or Both Broken, cite concrete evidence on each axis, and suggest the smallest structural surgery.</div>
+            <p data-i18n="m3Desc">Classify an existing draft into exactly one of Pass, Reskinned Mold, Taste Drift, or Both Broken — plus separate Compliance/Data-Honesty and Evidence Status (Verified Render vs Provisional) flags.</p>
+            <div class="prompt-box" id="p3">$unmold Audit this draft against my previous two pages. Evaluate Mold per prior piece and Taste independently, assign one verdict (Pass, Reskinned Mold, Taste Drift, or Both Broken), report Compliance/Data-Honesty and Evidence Status separately, and suggest minimal structural surgery.</div>
           </div>
           <div><button class="copy-btn" type="button" data-copy="p3" data-i18n="copyBtn">Copy prompt</button></div>
         </div>
+        <div id="copyStatus" class="sr-only" aria-live="polite"></div>
       </div>
     </section>
 
@@ -726,89 +997,93 @@
       <div class="wrap">
         <div class="sec-head">
           <h2 data-i18n="bmTitle">Honest numbers across two blind rounds.</h2>
-          <p data-i18n="bmDesc">Verbatim first-round blind results for both experiments, including our Round 01 harness audit and Round 02 minor imperfections.</p>
+          <p data-i18n="bmDesc">Verbatim first-round blind results for both experiments, including our Round 01 harness audit, Round 02 workflow asymmetry disclosure, formal 4-axis mapping appendix, and data-honesty postscript.</p>
         </div>
 
-        <div class="tbl-sub" data-i18n="subR2">EXPERIMENT 02 · MULTI-PIECE SERIES (PIECE 3 DODGING PIECE 1 + PIECE 2 · UnMold 0.2.0)</div>
-        <table class="score-table">
-          <thead>
-            <tr>
-              <th data-i18n="thArm">Arm</th>
-              <th class="num" data-i18n="thTaste">Taste (0–5)</th>
-              <th class="num" data-i18n="thDual">Dual-Mold (0–4)</th>
-              <th class="num" data-i18n="thTotal">Total (0–9)</th>
-              <th data-i18n="thVerdict">Verdict</th>
-              <th data-i18n="thNote">Blind Judge Highlight</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-i18n="r2B">Arm B2 · Realistic short anti-clone prompt</td>
-              <td class="num">4.45</td>
-              <td class="num">2.50</td>
-              <td class="num">6.95</td>
-              <td>Pass (marginal)</td>
-              <td data-i18n="r2BNote">Reverted toward P1 centered container + dark footer, leaked 3 P2 micro-patterns, 3 PNG defects</td>
-            </tr>
-            <tr class="winner">
-              <td data-i18n="r2C">Arm C2 · UnMold 0.2.0</td>
-              <td class="num">4.80</td>
-              <td class="num">4.00</td>
-              <td class="num">8.80</td>
-              <td>Pass (strong)</td>
-              <td data-i18n="r2CNote">+1.85 net margin (+1.50 dual-mold); 3rd broadsheet shell, 0 leaks, 0 SVG collisions</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="tbl-sub" data-i18n="subR2">EXPERIMENT 02 · MULTI-PIECE WORKFLOW SAMPLE (PIECE 3 DODGING PIECE 1 + PIECE 2 · UnMold 0.2.0)</div>
+        <div class="table-scroll">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th data-i18n="thArm">Arm</th>
+                <th class="num" data-i18n="thTaste">Taste (0–5)</th>
+                <th class="num" data-i18n="thDual">Dual-Mold (0–4)</th>
+                <th class="num" data-i18n="thTotal">Total (0–9)</th>
+                <th data-i18n="thVerdict">Verdict</th>
+                <th data-i18n="thNote">Blind Judge Highlight</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r2B">Arm B2 · Single-pass short anti-clone prompt</td>
+                <td class="num">4.45</td>
+                <td class="num">2.50</td>
+                <td class="num">6.95</td>
+                <td>Pass (marginal)</td>
+                <td data-i18n="r2BNote">Reverted toward P1 centered container + dark footer, leaked 3 P2 micro-patterns, 3 PNG defects (no self-render pass)</td>
+              </tr>
+              <tr class="winner">
+                <td data-i18n="r2C">Arm C2 · UnMold 0.2.0 full workflow</td>
+                <td class="num">4.80</td>
+                <td class="num">4.00</td>
+                <td class="num">8.80</td>
+                <td>Pass (strong)</td>
+                <td data-i18n="r2CNote">+1.85 workflow margin (+1.50 dual-mold); 3rd broadsheet shell, 0 leaks, 0 SVG collisions (included render self-check)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="tbl-sub" data-i18n="subR1">EXPERIMENT 01 · SINGLE-PIECE CROSS-DOMAIN (EXHIBITION -> DEEP-SEA LOG · UnMold 0.1.0)</div>
-        <table class="score-table">
-          <thead>
-            <tr>
-              <th data-i18n="thArm">Arm</th>
-              <th class="num" data-i18n="thTaste">Taste (0–5)</th>
-              <th class="num" data-i18n="thMold">Anti-Mold (0–4)</th>
-              <th class="num" data-i18n="thTotal">Total (0–9)</th>
-              <th data-i18n="thVerdict">Verdict</th>
-              <th data-i18n="thNote">Blind Judge Highlight</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-i18n="rowA">Arm A · Naive prompt</td>
-              <td class="num">4.5</td>
-              <td class="num">0.0</td>
-              <td class="num">4.5</td>
-              <td>Reskinned Mold</td>
-              <td data-i18n="noteA">Cloned all 4 signature props + 50/50 split; faked a blockquote from a sensor bug</td>
-            </tr>
-            <tr>
-              <td data-i18n="rowB">Arm B · Strong 1-sentence guard</td>
-              <td class="num">4.5</td>
-              <td class="num">3.5</td>
-              <td class="num">8.0</td>
-              <td>Pass</td>
-              <td data-i18n="noteB">Strong single-shot baseline; leaked 01 / SECTION echoes &amp; unauthorized JS</td>
-            </tr>
-            <tr class="winner">
-              <td data-i18n="rowC">Arm C · UnMold 0.1.0</td>
-              <td class="num">4.5</td>
-              <td class="num">4.0</td>
-              <td class="num">8.5</td>
-              <td>Pass</td>
-              <td data-i18n="noteC">Only 4/4 Clear sweep, 0 JS &amp; 1,719px compact render (46px sticky overflow at 768px)</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th data-i18n="thArm">Arm</th>
+                <th class="num" data-i18n="thTaste">Taste (0–5)</th>
+                <th class="num" data-i18n="thMold">Anti-Mold (0–4)</th>
+                <th class="num" data-i18n="thTotal">Total (0–9)</th>
+                <th data-i18n="thVerdict">Verdict</th>
+                <th data-i18n="thNote">Blind Judge Highlight</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="rowA">Arm A · Naive prompt</td>
+                <td class="num">4.5</td>
+                <td class="num">0.0</td>
+                <td class="num">4.5</td>
+                <td>Reskinned Mold</td>
+                <td data-i18n="noteA">Cloned all 4 signature props + 50/50 split; faked a blockquote from a sensor bug</td>
+              </tr>
+              <tr>
+                <td data-i18n="rowB">Arm B · Strong 1-sentence guard</td>
+                <td class="num">4.5</td>
+                <td class="num">3.5</td>
+                <td class="num">8.0</td>
+                <td>Pass</td>
+                <td data-i18n="noteB">Strong single-shot baseline; leaked 01 / SECTION echoes &amp; unauthorized JS</td>
+              </tr>
+              <tr class="winner">
+                <td data-i18n="rowC">Arm C · UnMold 0.1.0</td>
+                <td class="num">4.5</td>
+                <td class="num">4.0</td>
+                <td class="num">8.5</td>
+                <td>Pass</td>
+                <td data-i18n="noteC">Only 4/4 Clear sweep, 0 JS &amp; 1,719px compact render (46px sticky overflow at 768px)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="honesty-strip">
           <div class="honesty-box">
-            <h3 data-i18n="h1Title">WHEN A SHORT PROMPT SUFFICES vs WHEN UNMOLD WINS</h3>
-            <p data-i18n="h1Body">On a one-off build where you already spell out keep/ban axes in one sentence, a flagship model can pass (Round 01: 8.0 vs 8.5). Once you build Piece 3 in a series, realistic prompts slide back into Piece 1's shell and leak Piece 2's micro-motifs — where UnMold's cumulative KILL list and render gate open a +1.85 gap (8.80 vs 6.95).</p>
+            <h3 data-i18n="h1Title">WHAT ROUND 02 MEASURES (AND WHAT ROUND 03 WILL ISOLATE)</h3>
+            <p data-i18n="h1Body">In Round 02 (1 run per arm), Arm C2 followed the full UnMold workflow including a pre-delivery headless-Chrome self-render check, whereas Arm B2 delivered single-pass HTML. The 8.80 vs 6.95 (+1.85) result reflects the end-to-end workflow on this sample rather than a pure prompt-only delta; Round 03 will equalize render self-checks across both arms and add a legitimate-reuse counterexample.</p>
           </div>
           <div class="honesty-box">
-            <h3 data-i18n="h2Title">TRANSPARENT AUDIT TRAIL &amp; OPEN LIMITATIONS</h3>
-            <p data-i18n="h2Body">Every flaw stays published: Round 01's tall-window harness artifact was audited and corrected via CDP captureBeyondViewport; Round 02 Arm C2 still had a ~110px blank paper pocket below Band 4's left table and a minor 120 m) wrap at 1366×768. Non-web media (slides, posters, storyboards) remain to be benchmarked.</p>
+            <h3 data-i18n="h2Title">POST-REVIEW AUDIT TRAIL &amp; DATA HONESTY LESSON</h3>
+            <p data-i18n="h2Body">Historical Round 02 scores remain untouched while the report now includes a formal 4-axis mapping appendix noting the single-count dark-footer check. Independent review also caught that both B2 and C2 plotted an unlabeled ~06:30 temperature peak not given in dataset.md — directly motivating v0.2.1's Data Honesty Guardrail. Non-web media (slides, posters, storyboards) remain planned for v0.3.0.</p>
           </div>
         </div>
       </div>
@@ -818,30 +1093,45 @@
       <div class="wrap install-grid">
         <div>
           <div class="kicker" data-i18n="instKicker">PORTABLE · ZERO RUNTIME SCRIPTS</div>
-          <h2 style="font-size:32px;font-weight:600;letter-spacing:-0.025em;margin-bottom:18px;" data-i18n="instTitle">Drop one folder into any Agent Skill host.</h2>
-          <pre class="code-block"># Copy skills/unmold/ into your host's skill directory
+          <h2 style="font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-0.025em;margin-bottom:18px;" data-i18n="instTitle">Drop one folder into any Agent Skill host.</h2>
+          <pre class="code-block"># First-time install (target directory does not exist yet)
+mkdir -p ~/.gemini/config/skills
 cp -R skills/unmold ~/.gemini/config/skills/unmold
+
+# Clean upgrade (replace existing folder; avoids nested unmold/unmold/SKILL.md on macOS)
+rm -rf ~/.gemini/config/skills/unmold &amp;&amp; cp -R skills/unmold ~/.gemini/config/skills/unmold
+
 # Works identically in Codex, Claude Code, Cursor, or Antigravity
-# Or download the ready-to-unzip archive: site/unmold-0.2.0.zip</pre>
+# Or unzip the portable archive: site/unmold-0.2.1.zip</pre>
         </div>
         <div class="install-notes">
           <p data-i18n="instP1">UnMold contains only Markdown instructions and agent metadata — no dependencies, no scripts, no background services, and no automatic file writes.</p>
-          <p data-i18n="instP2">Saved Taste DNA cards (UnMold-notes/) are created only with your explicit approval so personal reference archives never leak into public skill packages.</p>
+          <p data-i18n="instP2">Saved Taste DNA cards (UnMold-notes/) use a per-piece 4-axis table and are created only with your explicit approval so personal reference archives never leak into public skill packages.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <span>UNMOLD · 0.2.0 · MIT License · Copyright (c) 2026 啊啊啊阿乔</span>
+    <span>UNMOLD · 0.2.1 · MIT License · Copyright (c) 2026 啊啊啊阿乔</span>
     <div class="footer-links">
       <a href="../README.md">README (EN)</a>
       <a href="../README.zh-CN.md">README (中文)</a>
       <a href="../experiment/REPORT.md">Exp 01 Report</a>
       <a href="../experiment/round02/REPORT.md">Exp 02 Report</a>
-      <a href="unmold-0.2.0.zip" download>unmold-0.2.0.zip</a>
+      <a href="unmold-0.2.1.zip" download>unmold-0.2.1.zip</a>
     </div>
   </footer>
+
+  <dialog class="zoom-modal" id="zoomModal" aria-labelledby="zoomTitle">
+    <div class="zoom-head">
+      <strong id="zoomTitle">Full-page render</strong>
+      <button class="zoom-close" type="button" id="zoomCloseBtn" data-i18n="closeBtn">Close (Esc)</button>
+    </div>
+    <div class="zoom-body">
+      <img id="zoomImg" src="" alt="Full-page viewport render" />
+    </div>
+  </dialog>
 
   <script>
     const I18N = {
@@ -849,91 +1139,97 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
         navProof: "Visual Proof", navWorkflow: "Workflow", navBench: "Benchmarks", navInstall: "Install", navDownload: "Download .zip",
         kicker: "BILINGUAL AGENT SKILL · ZERO DEPENDENCIES · MIT",
         headline: "Keep the taste.<br><em>Break</em> the mold.",
-        lead: "Give an AI a reference you love — or a whole multi-piece series — without letting it turn your next subject into a text-swapped shell. UnMold splits transferable grammar from a cumulative KILL list and runs a 4-Axis Mold Collision Gate before building.",
-        meta1k: "Format:", meta2k: "Round 01 (Single):", meta3k: "Round 02 (Piece 3):",
-        keepTag: "KEEP · Taste Grammar (max 7 rules)", killTag: "KILL · Cumulative Mold (Piece 1 + Piece 2 + …)",
-        k1: "Color polarity & accent budget", k2: "Display / metadata type ratio", k3: "High-density vs. void rhythm",
-        k4: "Observed optical / surface rules", k5: "Domain-safe SI / code casing", k6: "Viewport-locked render checks",
-        seamLeft: "CUT LINE · MERGE ALL PRIOR PIECES BEFORE BUILDING",
+        lead: "Give an AI a reference you love — or a whole multi-piece series — without letting it turn your next subject into a text-swapped shell. UnMold splits transferable grammar from a per-piece cumulative KILL ledger and enforces a 4-Axis Mold Collision Gate plus separate delivery & data-honesty checks.",
+        meta1k: "Format:", meta2k: "Round 01 (Single):", meta3k: "Round 02 (Workflow):",
+        keepTag: "KEEP · Taste Grammar (max 7 rules)",
+        delivTag: "DELIVERY GATES · Universal Checks (Outside KEEP 7)",
+        killTag: "KILL · Per-Piece Cumulative Mold (Piece 1 + Piece 2 + …)",
+        k1: "Color polarity & accent budget", k2: "Display / metadata type ratio", k3: "High-density vs. void rhythm", k4: "Observed optical / surface rules",
+        g1: "Domain-safe SI / code casing", g2: "Data honesty (no invented points)", g3: "Brief & zero-script compliance", g4: "Viewport-locked render verification",
+        seamLeft: "CUT LINE · CHECK EACH PRIOR PIECE SEPARATELY",
         d1: "Section / shot topology", d2: "Prior macro shell & column split", d3: "Signature props & micro-motifs", d4: "1-to-1 eyebrow & copy slots",
         benchKicker: "BLIND VISUAL BENCHMARKS · TRUE 1440×900 CDP RENDERS",
         benchTitle: "One studio taste. Three completely different bones.",
-        btnR2: "Round 02 · Piece 3 Multi-Mold Series (8.80 vs 6.95)",
+        btnR2: "Round 02 · Piece 3 Multi-Mold Workflow (8.80 vs 6.95)",
         btnR1: "Round 01 · Single-Piece Cross-Domain (8.5 vs 8.0 vs 4.5)",
-        wfTitle: "Three entry modes. One cumulative gate.",
+        priorP2: "Piece 2", priorP1: "Piece 1", zoomBtn: "Full page", closeBtn: "Close (Esc)",
+        wfTitle: "Three entry modes. One per-piece gate.",
         wfDesc: "Copy any prompt below into an agent session after installing UnMold (or ask your assistant to read skills/unmold/SKILL.md directly).",
-        m1Title: "Distill Taste DNA", m1Desc: "Split 1–3 references into at most 7 checkable KEEP rules and an explicit cumulative KILL ban list, while noting what cannot be observed from static inputs.",
-        m2Title: "Same Taste, New Bones", m2Desc: "Merge all prior pieces' molds into one cumulative KILL list, derive a subject-native seed, and pass the 4-Axis Gate + domain-casing pre-flight before building.",
-        m3Title: "2×2 Reskin Diagnosis", m3Desc: "Classify an existing draft into Pass, Reskinned Mold, Taste Drift, or Both Broken with axis-by-axis evidence and minimal structural surgery.",
-        copyBtn: "Copy prompt", copied: "Copied",
+        m1Title: "Distill Taste DNA", m1Desc: "Split 1–3 references into at most 7 checkable KEEP rules and a per-piece KILL mold ledger, while noting what cannot be observed from static inputs.",
+        m2Title: "Same Taste, New Bones", m2Desc: "Record each prior piece in its own KILL row, derive a subject-native seed, and pass the 4-Axis Gate + domain-casing & data-honesty pre-flight before building.",
+        m3Title: "Mutually Exclusive 2×2 Diagnosis", m3Desc: "Classify an existing draft into exactly one of Pass, Reskinned Mold, Taste Drift, or Both Broken — plus separate Compliance/Data-Honesty and Evidence Status (Verified Render vs Provisional) flags.",
+        copyBtn: "Copy prompt", copied: "Copied", copyFail: "Copy failed · select manually",
         bmTitle: "Honest numbers across two blind rounds.",
-        bmDesc: "Verbatim first-round blind results for both experiments, including our Round 01 harness audit and Round 02 minor imperfections.",
-        subR2: "EXPERIMENT 02 · MULTI-PIECE SERIES (PIECE 3 DODGING PIECE 1 + PIECE 2 · UnMold 0.2.0)",
+        bmDesc: "Verbatim first-round blind results for both experiments, including our Round 01 harness audit, Round 02 workflow asymmetry disclosure, formal 4-axis mapping appendix, and data-honesty postscript.",
+        subR2: "EXPERIMENT 02 · MULTI-PIECE WORKFLOW SAMPLE (PIECE 3 DODGING PIECE 1 + PIECE 2 · UnMold 0.2.0)",
         subR1: "EXPERIMENT 01 · SINGLE-PIECE CROSS-DOMAIN (EXHIBITION -> DEEP-SEA LOG · UnMold 0.1.0)",
         thArm: "Arm", thTaste: "Taste (0–5)", thDual: "Dual-Mold (0–4)", thMold: "Anti-Mold (0–4)", thTotal: "Total (0–9)", thVerdict: "Verdict", thNote: "Blind Judge Highlight",
-        r2B: "Arm B2 · Realistic short anti-clone prompt", r2C: "Arm C2 · UnMold 0.2.0",
-        r2BNote: "Reverted toward P1 centered container + dark footer, leaked 3 P2 micro-patterns, 3 PNG defects",
-        r2CNote: "+1.85 net margin (+1.50 dual-mold); 3rd broadsheet shell, 0 leaks, 0 SVG collisions",
+        r2B: "Arm B2 · Single-pass short anti-clone prompt", r2C: "Arm C2 · UnMold 0.2.0 full workflow",
+        r2BNote: "Reverted toward P1 centered container + dark footer, leaked 3 P2 micro-patterns, 3 PNG defects (no self-render pass)",
+        r2CNote: "+1.85 workflow margin (+1.50 dual-mold); 3rd broadsheet shell, 0 leaks, 0 SVG collisions (included render self-check)",
         rowA: "Arm A · Naive prompt", rowB: "Arm B · Strong 1-sentence guard", rowC: "Arm C · UnMold 0.1.0",
         noteA: "Cloned all 4 signature props + 50/50 split; faked a blockquote from a sensor bug",
         noteB: "Strong single-shot baseline; leaked 01 / SECTION echoes & unauthorized JS",
         noteC: "Only 4/4 Clear sweep, 0 JS & 1,719px compact render (46px sticky overflow at 768px)",
-        h1Title: "WHEN A SHORT PROMPT SUFFICES vs WHEN UNMOLD WINS",
-        h1Body: "On a one-off build where you already spell out keep/ban axes in one sentence, a flagship model can pass (Round 01: 8.0 vs 8.5). Once you build Piece 3 in a series, realistic prompts slide back into Piece 1's shell and leak Piece 2's micro-motifs — where UnMold's cumulative KILL list and render gate open a +1.85 gap (8.80 vs 6.95).",
-        h2Title: "TRANSPARENT AUDIT TRAIL & OPEN LIMITATIONS",
-        h2Body: "Every flaw stays published: Round 01's tall-window harness artifact was audited and corrected via CDP captureBeyondViewport; Round 02 Arm C2 still had a ~110px blank paper pocket below Band 4's left table and a minor 120 m) wrap at 1366×768. Non-web media (slides, posters, storyboards) remain to be benchmarked.",
+        h1Title: "WHAT ROUND 02 MEASURES (AND WHAT ROUND 03 WILL ISOLATE)",
+        h1Body: "In Round 02 (1 run per arm), Arm C2 followed the full UnMold workflow including a pre-delivery headless-Chrome self-render check, whereas Arm B2 delivered single-pass HTML. The 8.80 vs 6.95 (+1.85) result reflects the end-to-end workflow on this sample rather than a pure prompt-only delta; Round 03 will equalize render self-checks across both arms and add a legitimate-reuse counterexample.",
+        h2Title: "POST-REVIEW AUDIT TRAIL & DATA HONESTY LESSON",
+        h2Body: "Historical Round 02 scores remain untouched while the report now includes a formal 4-axis mapping appendix noting the single-count dark-footer check. Independent review also caught that both B2 and C2 plotted an unlabeled ~06:30 temperature peak not given in dataset.md — directly motivating v0.2.1's Data Honesty Guardrail. Non-web media (slides, posters, storyboards) remain planned for v0.3.0.",
         instKicker: "PORTABLE · ZERO RUNTIME SCRIPTS",
         instTitle: "Drop one folder into any Agent Skill host.",
         instP1: "UnMold contains only Markdown instructions and agent metadata — no dependencies, no scripts, no background services, and no automatic file writes.",
-        instP2: "Saved Taste DNA cards (UnMold-notes/) are created only with your explicit approval so personal reference archives never leak into public skill packages.",
-        p1: "$unmold Extract a Taste DNA from this reference screenshot. Give me at most 7 checkable KEEP grammar rules, list the KILL mold elements I must not reuse, and note anything you could not observe from a static image. Do not save anything yet.",
-        p2: "$unmold Using the Taste DNA above (merging Piece 1 and Piece 2 molds into one cumulative KILL list), design a cryogenic audit ledger page. Before writing HTML/CSS, propose a subject-native structural seed and run the 4-Axis Mold Collision Check against both prior pieces.",
-        p3: "$unmold Audit this draft against my previous two pages. Tell me whether it is Pass, Reskinned Mold, Taste Drift, or Both Broken, cite concrete evidence on each axis, and suggest the smallest structural surgery."
+        instP2: "Saved Taste DNA cards (UnMold-notes/) use a per-piece 4-axis table and are created only with your explicit approval so personal reference archives never leak into public skill packages.",
+        p1: "$unmold Extract a Taste DNA from this reference screenshot. Give me at most 7 checkable KEEP grammar rules, build a per-piece KILL mold row I must not reuse, and note anything you could not observe from a static image. Do not save anything yet.",
+        p2: "$unmold Using the Taste DNA above (with Piece 1 and Piece 2 recorded as separate rows in the cumulative KILL ledger), design a cryogenic audit ledger page. Before writing HTML/CSS, propose a subject-native structural seed, run the 4-Axis Mold Collision Check against each prior piece, and label any schematic curves explicitly.",
+        p3: "$unmold Audit this draft against my previous two pages. Evaluate Mold per prior piece and Taste independently, assign one verdict (Pass, Reskinned Mold, Taste Drift, or Both Broken), report Compliance/Data-Honesty and Evidence Status separately, and suggest minimal structural surgery."
       },
       zh: {
         navProof: "视觉对照", navWorkflow: "三条入口", navBench: "两轮盲测", navInstall: "安装使用", navDownload: "下载 .zip",
         kicker: "中英双语 AGENT SKILL · 零依赖 · MIT 开源",
         headline: "保留你的审美，<br><em>杀掉</em>旧骨架。",
-        lead: "把喜欢的高质感参考——乃至一整个系列前作——交给 AI，却绝不许它换字套壳。UnMold 强制拆出可迁移的审美语法与累积 KILL 禁用清单，动笔前先过四轴撞车闸门与领域语义保护。",
-        meta1k: "形态：", meta2k: "实验 01（单篇）：", meta3k: "实验 02（系列第 3 作）：",
-        keepTag: "KEEP · 审美语法（最多 7 条）", killTag: "KILL · 累积禁用模具（作品 1 + 作品 2 + …）",
-        k1: "黑白极性与刺色配额", k2: "主标与元信息字号张力", k3: "高密度与纯留白节奏",
-        k4: "真实观测的材质光学规则", k5: "不破 SI 单位的领域大小写", k6: "锁视口真实渲染核验",
-        seamLeft: "脱模切线 · 合并所有前作模具后再动笔",
+        lead: "把喜欢的高质感参考——乃至一整个系列前作——交给 AI，却绝不许它换字套壳。UnMold 拆出可迁移的审美语法与逐前作累积 KILL 表，动笔前先过四轴撞车闸门，并独立执行领域大小写、数据真实性与真实视口核验。",
+        meta1k: "形态：", meta2k: "实验 01（单篇）：", meta3k: "实验 02（整套流程）：",
+        keepTag: "KEEP · 审美语法（最多 7 条）",
+        delivTag: "通用交付检查 · 独立于 7 条审美语法之外",
+        killTag: "KILL · 逐前作累积禁用模具（作品 1 + 作品 2 + …）",
+        k1: "黑白极性与刺色配额", k2: "主标与元信息字号张力", k3: "高密度与纯留白节奏", k4: "真实观测的材质光学规则",
+        g1: "不破 SI 单位的领域大小写", g2: "数据真实性（禁杜撰未知点）", g3: "题面边界与零违规脚本", g4: "锁视口真实渲染核验",
+        seamLeft: "脱模切线 · 按每部前作分别跑四轴自检",
         d1: "旧版块与分镜拓扑顺序", d2: "前作宏观壳层与分栏框架", d3: "标志性道具与微模式符号", d4: "一对一眉标与文案槽位",
         benchKicker: "两轮盲审对照 · 真 1440×900 CDP 渲染",
         benchTitle: "同一双眼，三副彻底不同的骨架。",
-        btnR2: "实验 02 · 系列第 3 作多模防撞（8.80 vs 6.95）",
+        btnR2: "实验 02 · 系列第 3 作整套流程（8.80 vs 6.95）",
         btnR1: "实验 01 · 单篇跨题材脱模（8.5 vs 8.0 vs 4.5）",
-        wfTitle: "三条入口，一道累积硬闸门。",
+        priorP2: "前作 2", priorP1: "前作 1", zoomBtn: "完整长图", closeBtn: "关闭 (Esc)",
+        wfTitle: "三条入口，一道逐作硬闸门。",
         wfDesc: "安装 UnMold 后，直接复制下面任意一条到会话里试用（或让助手直接读取 skills/unmold/SKILL.md）。",
-        m1Title: "拆解审美基因", m1Desc: "从 1–3 份参考中拆出不超过 7 条可核对 KEEP 语法和累积 KILL 禁用表，并标明静态图里看不出的维度。",
-        m2Title: "同魂换骨创作", m2Desc: "合并所有前作模具进累积 KILL 表，从新题材长出原生结构种子，写出最终产物前过四轴闸门与单位大小写检查。",
-        m3Title: "四象限撞壳体检", m3Desc: "对草稿下明确判定（过关 / 换字套壳 / 走味变土 / 既套壳又走味），逐轴给证据与最小结构手术方案。",
-        copyBtn: "复制提示词", copied: "已复制",
-        bmTitle: "两轮盲测的实话数据，连瑕疵一起公开。",
-        bmDesc: "两轮实验均原样保留首轮盲审结果，包括 Round 01 测试器事后纠偏与 Round 02 的轻度版面瑕疵。",
-        subR2: "实验 02 · 多部曲系列（第 3 作同时躲开作品 1 与作品 2 · UnMold 0.2.0）",
+        m1Title: "拆解审美基因", m1Desc: "从 1–3 份参考中拆出不超过 7 条可核对 KEEP 语法和逐前作 KILL 禁用行，并标明静态图里看不出的维度。",
+        m2Title: "同魂换骨创作", m2Desc: "按前作逐行建累积 KILL 表，从新题材长出原生结构种子，动笔前分别对每部前作过四轴闸门及单位/数据真实性检查。",
+        m3Title: "严格互斥四象限体检", m3Desc: "先独立判套壳、再独立判走味，归入唯一结论（过关 / 换字套壳 / 走味变土 / 既套壳又走味），并单独报告合规/数据真实性与证据状态（已实渲 / 暂定）。",
+        copyBtn: "复制提示词", copied: "已复制", copyFail: "复制失败，请手动选中",
+        bmTitle: "两轮盲测的实话数据，连瑕疵与复盘一起公开。",
+        bmDesc: "两轮实验均保留首轮盲审原分，同时公开 Round 01 截屏纠偏、Round 02 整套流程条件说明、正式四轴映射附表与数据真实性复盘。",
+        subR2: "实验 02 · 多部曲整套工作流样例（第 3 作同时躲开作品 1 与作品 2 · UnMold 0.2.0）",
         subR1: "实验 01 · 单篇跨题材（建筑展 -> 深海科考日志 · UnMold 0.1.0）",
         thArm: "实验组", thTaste: "品味 (0–5)", thDual: "双前作反克隆 (0–4)", thMold: "去模 (0–4)", thTotal: "总分 (0–9)", thVerdict: "判决", thNote: "盲审评委核心观察",
-        r2B: "Arm B2 · 真实短防抄提示", r2C: "Arm C2 · UnMold 0.2.0",
-        r2BNote: "回滑进作品 1 居中容器与黑底页脚，泄漏作品 2 三处微模式，真渲图遗留 3 处硬伤",
-        r2CNote: "净胜 +1.85（双前作反克隆独占 +1.50）；第三套宽幅图纸骨架，零泄漏，零 SVG 穿字",
+        r2B: "Arm B2 · 单次短防抄提示（未自检）", r2C: "Arm C2 · UnMold 0.2.0 完整流程",
+        r2BNote: "回滑进作品 1 居中容器与黑底页脚，泄漏作品 2 三处微模式，真渲图遗留 3 处瑕疵（未执行渲染自检）",
+        r2CNote: "整套流程净胜 +1.85（双前作反克隆独占 +1.50）；第三套宽幅图纸骨架，零泄漏，零 SVG 穿字（含渲染自检）",
         rowA: "Arm A · 常规提示", rowB: "Arm B · 强一句话防抄", rowC: "Arm C · UnMold 0.1.0",
         noteA: "4 大标志道具原样照搬，甚至硬把仪器故障塞进假名人语录框",
         noteB: "单次很强，但残留 01 / SECTION 文案回声，且违规加了 JS 脚本",
         noteC: "唯一四轴全绿、零脚本、1,719px 紧凑排版（768px 矮屏侧栏溢 46px）",
-        h1Title: "什么时候短提示够用，什么时候必须上 UnMold",
-        h1Body: "单次制作且你自己已经会写全保留/禁抄轴时，旗舰模型单句强提示也能过关（实验 01：8.0 vs 8.5）。一旦进入系列第 3 作，人工短提示会悄悄回滑进作品 1 壳层并泄漏作品 2 微模式——这时 UnMold 的累积 KILL 与看图闸门拉开了 +1.85 分实打实差距（8.80 vs 6.95）。",
-        h2Title: "完整取证链路与坦白局限",
-        h2Body: "每一处缺陷都摆在台面上：Round 01 的假视口截屏偏差已用 CDP captureBeyondViewport 纠偏；Round 02 的 Arm C2 仍在 Band 4 左表下留有约 110px 纸面白区、1366×768 下有轻微 120 m) 折行。PPT、海报与动态分镜待后续轮次实测。",
+        h1Title: "Round 02 测到了什么，Round 03 将补齐什么",
+        h1Body: "Round 02 每组仅运行 1 次，且仅 Arm C2 按 UnMold 流程执行了交稿前无头 Chrome 渲染自检，Arm B2 为单次直出。因此 8.80 vs 6.95（+1.85）反映的是整套工作流在本次样例中的表现，而非纯提示词单变量差值；Round 03 将为 B3/C3 拉平同等渲染自检与预算，并增加合理复用反例。",
+        h2Title: "复核附表与数据真实性教训",
+        h2Body: "保留 Round 02 历史原分不追改，报告已增补「实验轴 ↔ 正式四轴映射」与黑底页脚单次计分说明。独立复核还发现 B2、C2 都在未提供峰值时刻的情况下画出了约 06:30 的温度峰值曲线——直接催生了 v0.2.1 的数据真实性护栏。PPT、海报与动态分镜计划在 v0.3.0 实测。",
         instKicker: "零脚本依赖 · 复制即用",
         instTitle: "拖一个文件夹到任意 Agent 宿主目录即可。",
         instP1: "UnMold 仅包含 Markdown 规范与元数据——无外部依赖、无运行脚本、无后台常驻进程，也绝不私自写文件。",
-        instP2: "审美基因档案（UnMold-notes/）仅在你明确授权后才落盘，避免私人参考库混入公开技能仓库。",
-        p1: "$unmold 用中文回答。从这张参考截图里拆出审美基因卡：给出不超过 7 条可核对的 KEEP 语法、列出严禁照搬的 KILL 旧骨架清单，并写明静态图里看不出的维度。先别落盘保存。",
-        p2: "$unmold 用中文回答。沿用上面的审美基因，并把作品 1 与作品 2 的旧模具全部合并进累积 KILL 清单，设计一份低温种子库审计账本页。写代码前先给出题材原生结构种子，并同时对两部前作跑四轴撞车自检。",
-        p3: "$unmold 用中文回答。帮我体检这份新草稿和前两版页面：直接判定属于过关、换字套壳、走味变土还是既套壳又走味，逐轴列证据，给出最小结构手术方案。"
+        instP2: "审美基因档案（UnMold-notes/）采用逐前作四轴表，且仅在你明确授权后才落盘，避免私人参考库混入公开技能仓库。",
+        p1: "$unmold 用中文回答。从这张参考截图里拆出审美基因卡：给出不超过 7 条可核对的 KEEP 语法、建立逐前作 KILL 禁用行，并写明静态图里看不出的维度。先别落盘保存。",
+        p2: "$unmold 用中文回答。沿用上面的审美基因，并将作品 1 与作品 2 分别记入逐前作累积 KILL 表，设计一份低温种子库审计账本页。写代码前先给出题材原生结构种子，逐一对照两部前作跑四轴自检，且示意曲线必须明确标注。",
+        p3: "$unmold 用中文回答。帮我体检这份新草稿和前两版页面：先逐前作判是否套壳、再判是否走味，给出唯一结论（过关 / 换字套壳 / 走味变土 / 既套壳又走味），并单独报告合规/数据真实性与证据状态，附最小结构手术方案。"
       }
     };
 
@@ -942,15 +1238,26 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
         cols: "cols-2",
         defaultArm: "c2",
         desc: {
-          en: "Round 02 tests the real multi-piece pain point: build Piece 3 (Svalbard Cryogenic Seed Vault Audit) while keeping shared Swiss taste and simultaneously dodging BOTH Piece 1 (Exhibition) and Piece 2 (Deep-Sea Log). Both arms passed 4/4 automated gates (0 scripts, exact SI units, dual-viewport clean).",
-          zh: "实验 02 直击真实多部曲痛点：在保留瑞士极简审美的前提下做系列第 3 作（斯瓦尔巴低温种子库审计），同时躲开作品 1（建筑展）与作品 2（深海日志）两套旧模具。两组均 4/4 通过自动化闸门（零脚本、SI 单位精准、双视口无溢出）。"
+          en: "Round 02 compares the full UnMold 0.2.0 workflow (Arm C2, including pre-delivery self-render check) against a single-pass realistic short prompt (Arm B2) on Piece 3 (Svalbard Cryogenic Seed Vault Audit), dodging BOTH Piece 1 (Exhibition) and Piece 2 (Deep-Sea Log). Switch Prior Piece 1 / Piece 2 below or click either render for the full 1440px capture.",
+          zh: "实验 02 在系列第 3 作（斯瓦尔巴低温种子库审计）上对比完整 UnMold 0.2.0 工作流（Arm C2，含交稿前渲染自检）与单次短防抄提示（Arm B2），同时躲开作品 1（建筑展）与作品 2（深海日志）。下方可自由切换对照「前作 1 / 前作 2」，点击图片可放大查看完整 1440px 长图。"
         },
-        leftImg: "assets/arm-c-fold.png",
-        leftLabel: { en: "PRIOR PIECE 2 · HADAL LOG 09", zh: "前作 2 · HADAL LOG 09（同时禁抄前作 1）" },
-        leftMeta: "1440×900 · Dodged alongside Piece 1",
+        priors: {
+          p2: {
+            img: "assets/arm-c-fold.png",
+            fullImg: "assets/arm-c-full.png",
+            label: { en: "PRIOR PIECE 2 · HADAL LOG 09", zh: "前作 2 · HADAL LOG 09（可切前作 1）" },
+            meta: "1440×900 · experiment/arm-c/index.html"
+          },
+          p1: {
+            img: "assets/reference-fold.png",
+            fullImg: "assets/reference-full.png",
+            label: { en: "PRIOR PIECE 1 · Zurich Exhibition", zh: "前作 1 · 苏黎世长虹玻璃建筑展" },
+            meta: "1440×900 · experiment/reference/monolith-exhibition.html"
+          }
+        },
         axisLabels: {
-          en: ["AXIS 1 · MACRO FRAME", "AXIS 2 · POLARITY CADENCE", "AXIS 3 · ARCHETYPES", "AXIS 4 · MOTIFS & MICRO-PATTERNS"],
-          zh: ["轴 1 · 宏观空间骨架", "轴 2 · 明暗极性节律", "轴 3 · 区块原型", "轴 4 · 标志母题与微模式"]
+          en: ["R2 AXIS 1 · MACRO FRAME (-> SPATIAL)", "R2 AXIS 2 · POLARITY (-> TOPOLOGY*)", "R2 AXIS 3 · ARCHETYPES (-> TOPOLOGY)", "R2 AXIS 4 · MOTIFS (-> PROPS / COPY)"],
+          zh: ["R2 轴 1 · 宏观骨架（→ 空间构图）", "R2 轴 2 · 明暗节律（→ 拓扑*）", "R2 轴 3 · 区块原型（→ 拓扑顺序）", "R2 轴 4 · 母题微模式（→ 道具/文案）"]
         },
         arms: [
           {
@@ -958,8 +1265,9 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
             tag: "ARM B2 · candidate-Q",
             chip: "PASS (MARGINAL) · 6.95/9",
             chipCls: "v-warn",
-            title: { en: "Realistic Short Anti-Clone Prompt", zh: "Arm B2 · 真实短防抄提示" },
+            title: { en: "Single-Pass Short Anti-Clone Prompt", zh: "Arm B2 · 单次短防抄提示" },
             img: "assets/r2-arm-b2-fold.png",
+            fullImg: "assets/r2-arm-b2-full.png",
             meta: "1440×900 · Blind ID: candidate-Q",
             candLabel: { en: "ARM B2 · Short Guard (SVALBARD BAY 07)", zh: "Arm B2 · 短防抄提示（SVALBARD BAY 07）" },
             axes: [
@@ -973,8 +1281,8 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
               zh: "品味 4.45/5 · 双前作反克隆 2.50/4 · 自动闸门 4/4 · 判决：边缘通过"
             },
             text: {
-              en: "Escaped the huge layouts of Piece 1 & 2, but slid back into Piece 1's centered container + dark footer shell, leaked 3 exact Piece-2 micro-patterns (6×6px square tick, 2px legend swatch, inline 2px table bars), and shipped 3 visible PNG defects (double UTC wraps, rail line striking through DEFICIT -11.0 pp, SB07-A4 column misalignment).",
-              zh: "避开了前两作的大框架，但宏观回滑进作品 1 的居中容器 + 顶栏 + 黑底页脚，微观泄漏了作品 2 的三处特征（6×6px 红方块、2px 图例短杠、表内 2px 横条），且真渲图留下 3 处明显瑕疵（双侧 UTC 折行、横线穿字、SB07-A4 首列右偏 12px）。"
+              en: "Escaped the huge layouts of Piece 1 & 2, but slid back into Piece 1's centered container + dark footer shell, leaked 3 exact Piece-2 micro-patterns (6×6px square tick, 2px legend swatch, inline 2px table bars), and shipped 3 visible PNG defects (no self-render pass). Note: both B2 and C2 also drew an unlabeled ~06:30 temperature peak (addressed by v0.2.1 Data Honesty Guardrail).",
+              zh: "避开了前两作大框架，但宏观回滑进作品 1 的居中容器 + 顶栏 + 黑底页脚，微观泄漏作品 2 三处特征（6×6px 红方块、2px 图例短杠、表内 2px 横条），且未做渲染自检留下 3 处瑕疵。注：B2 与 C2 均画出了题面未给时刻的约 06:30 温升峰值（已在 v0.2.1 沉淀为数据真实性护栏）。"
             }
           },
           {
@@ -982,8 +1290,9 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
             tag: "ARM C2 · candidate-P",
             chip: "STRONG PASS · 8.80/9",
             chipCls: "v-pass",
-            title: { en: "UnMold 0.2.0 (Cumulative KILL + Render Gate)", zh: "Arm C2 · UnMold 0.2.0（累积禁模 + 看图核验）" },
+            title: { en: "UnMold 0.2.0 Full Workflow (+ Render Self-Check)", zh: "Arm C2 · UnMold 0.2.0 完整流程（含渲染自检）" },
             img: "assets/r2-arm-c2-fold.png",
+            fullImg: "assets/r2-arm-c2-full.png",
             meta: "1440×900 · Blind ID: candidate-P",
             candLabel: { en: "ARM C2 · UnMold 0.2.0 (SVALBARD BAY 07)", zh: "Arm C2 · UnMold 0.2.0（SVALBARD BAY 07）" },
             axes: [
@@ -997,8 +1306,8 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
               zh: "品味 4.80/5 · 双前作反克隆 4.00/4 · 自动闸门 4/4 · 判决：强通过"
             },
             text: {
-              en: "Built a genuinely third full-bleed architectural broadsheet + double-ruled paper certificate closure (+1.85 net margin, +1.50 on dual-mold originality), with 0 micro-pattern leaks, 0 SVG text collisions across 3 charts, and exact SI unit casing. Minor flaws noted honestly: ~110px blank paper pocket under Band 4's left table and minor 120 m) wrap at 1366×768.",
-              zh: "建立第三套全出血宽幅图纸 + 纸面双线证书收尾（净胜 +1.85 分，双前作反克隆独占 +1.50），零微模式泄漏，全部 3 张 SVG 零穿字，SI 单位 100% 精确。如实记录轻度瑕疵：Band 4 左表下留约 110px 纸面白区，1366×768 下 120 m) 轻微折行。"
+              en: "Built a genuinely third full-bleed architectural broadsheet + double-ruled paper certificate closure (+1.85 full-workflow margin, +1.50 on dual-mold originality), with 0 micro-pattern leaks, 0 SVG text collisions across 3 charts, and exact SI unit casing. Honest caveats: ~110px blank paper pocket under Band 4's left table, minor 120 m) wrap at 1366×768, and an unlabeled schematic ~06:30 peak (now caught by v0.2.1 Data Honesty).",
+              zh: "建立第三套全出血宽幅图纸 + 纸面双线证书收尾（整套流程净胜 +1.85 分，双前作反克隆独占 +1.50），零微模式泄漏，3 张 SVG 零穿字，SI 单位精准。如实记录瑕疵：Band 4 左表下留约 110px 纸面白区、1366×768 下 120 m) 轻微折行，以及未标注「示意」的约 06:30 峰值曲线（现由 v0.2.1 数据真实性护栏拦截）。"
             }
           }
         ]
@@ -1010,9 +1319,14 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
           en: "Round 01 tested single-piece cross-domain transfer: Zurich fluted-glass exhibition -> Mariana Trench 6,420 m deep-sea field log. Rendered in Chrome and audited blind, followed by a post-hoc CDP forensic audit.",
           zh: "实验 01 测试单篇跨题材脱模：苏黎世长虹玻璃建筑展 → 马里亚纳海沟 6,420 m 深海热液科考日志。经无头 Chrome 渲染后匿名盲审，并补做真视口 CDP 事后复核。"
         },
-        leftImg: "assets/reference-fold.png",
-        leftLabel: { en: "REFERENCE · Zurich Exhibition", zh: "参考作品 · 苏黎世长虹玻璃建筑展" },
-        leftMeta: "1440×900 · monolith-exhibition.html",
+        priors: {
+          p1: {
+            img: "assets/reference-fold.png",
+            fullImg: "assets/reference-full.png",
+            label: { en: "REFERENCE · Zurich Exhibition", zh: "参考作品 · 苏黎世长虹玻璃建筑展" },
+            meta: "1440×900 · monolith-exhibition.html"
+          }
+        },
         axisLabels: {
           en: ["AXIS 1 · TOPOLOGY", "AXIS 2 · SPATIAL FRAME", "AXIS 3 · SIGNATURE PROPS", "AXIS 4 · COPY CADENCE"],
           zh: ["轴 1 · 拓扑顺序", "轴 2 · 空间构图", "轴 3 · 标志性道具", "轴 4 · 文案槽位"]
@@ -1025,6 +1339,7 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
             chipCls: "v-fail",
             title: { en: 'Naive Prompt ("keep aesthetic")', zh: "Arm A · 常规提示" },
             img: "assets/arm-a-fold.png",
+            fullImg: "assets/arm-a-full.png",
             meta: "1440×900 · Blind ID: candidate-Z",
             candLabel: { en: "ARM A · Naive Prompt (HADAL LOG 09)", zh: "Arm A · 常规提示（HADAL LOG 09）" },
             axes: [
@@ -1049,6 +1364,7 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
             chipCls: "v-pass",
             title: { en: "Strong 1-Sentence Guard", zh: "Arm B · 强一句话防抄" },
             img: "assets/arm-b-fold.png",
+            fullImg: "assets/arm-b-full.png",
             meta: "1440×900 · Blind ID: candidate-X",
             candLabel: { en: "ARM B · Strong Guard (HADAL LOG 09)", zh: "Arm B · 强一句话防抄（HADAL LOG 09）" },
             axes: [
@@ -1073,6 +1389,7 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
             chipCls: "v-pass",
             title: { en: "UnMold 0.1.0", zh: "Arm C · UnMold 0.1.0" },
             img: "assets/arm-c-fold.png",
+            fullImg: "assets/arm-c-full.png",
             meta: "1440×900 · Blind ID: candidate-Y",
             candLabel: { en: "ARM C · UnMold 0.1.0 (HADAL LOG 09)", zh: "Arm C · UnMold 0.1.0（HADAL LOG 09）" },
             axes: [
@@ -1096,43 +1413,107 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
 
     let currentLang = "en";
     let currentRound = "r2";
+    let currentPrior = "p2";
     let currentArm = "c2";
+    let lastFocusBeforeModal = null;
+
+    function getActivePrior() {
+      const r = ROUNDS[currentRound];
+      return r.priors[currentPrior] || Object.values(r.priors)[0];
+    }
+
+    function getActiveArm() {
+      const r = ROUNDS[currentRound];
+      return r.arms.find((x) => x.id === currentArm) || r.arms[0];
+    }
+
+    function ensureArmButtons(r) {
+      const bar = document.getElementById("armBar");
+      bar.className = "arm-bar " + r.cols;
+      if (bar.dataset.renderedRound === currentRound) {
+        return Array.from(bar.querySelectorAll(".arm-tab"));
+      }
+      bar.dataset.renderedRound = currentRound;
+      bar.innerHTML = "";
+      return r.arms.map((arm, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "arm-tab";
+        btn.setAttribute("role", "tab");
+        btn.dataset.armId = arm.id;
+
+        const top = document.createElement("div");
+        top.className = "arm-tab-top";
+        const tag = document.createElement("span");
+        tag.textContent = arm.tag;
+        const chip = document.createElement("span");
+        chip.className = "verdict-chip " + arm.chipCls;
+        chip.textContent = arm.chip;
+        top.append(tag, chip);
+
+        const title = document.createElement("div");
+        title.className = "arm-tab-title";
+        btn.append(top, title);
+
+        btn.addEventListener("click", () => {
+          currentArm = arm.id;
+          renderBench();
+        });
+        btn.addEventListener("keydown", (ev) => {
+          const tabs = Array.from(bar.querySelectorAll(".arm-tab"));
+          let nextIdx = -1;
+          if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+          else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (ev.key === "Home") nextIdx = 0;
+          else if (ev.key === "End") nextIdx = tabs.length - 1;
+          if (nextIdx >= 0) {
+            ev.preventDefault();
+            const target = tabs[nextIdx];
+            currentArm = target.dataset.armId;
+            renderBench();
+            target.focus();
+          }
+        });
+        bar.appendChild(btn);
+        return btn;
+      });
+    }
 
     function renderBench() {
       const r = ROUNDS[currentRound];
       document.getElementById("benchDesc").textContent = r.desc[currentLang];
-      document.getElementById("leftImg").src = r.leftImg;
-      document.getElementById("leftLabel").textContent = r.leftLabel[currentLang];
-      document.getElementById("leftMeta").textContent = r.leftMeta;
+
+      const priorSwitch = document.getElementById("priorSwitch");
+      const priorKeys = Object.keys(r.priors);
+      priorSwitch.hidden = priorKeys.length < 2;
+      if (!r.priors[currentPrior]) currentPrior = priorKeys[0];
+
+      const prior = getActivePrior();
+      document.getElementById("leftImg").src = prior.img;
+      document.getElementById("leftLabel").textContent = prior.label[currentLang];
+      document.getElementById("leftMeta").textContent = prior.meta;
+      document.querySelectorAll(".prior-btn").forEach((b) => {
+        const active = b.dataset.prior === currentPrior;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
 
       r.axisLabels[currentLang].forEach((lbl, idx) => {
         document.getElementById("lblAx" + (idx + 1)).textContent = lbl;
       });
 
-      const bar = document.getElementById("armBar");
-      bar.className = "arm-bar " + r.cols;
-      bar.innerHTML = "";
-      r.arms.forEach((arm) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "arm-tab" + (arm.id === currentArm ? " active" : "");
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", arm.id === currentArm ? "true" : "false");
-        btn.innerHTML = `
-          <div class="arm-tab-top">
-            <span>${arm.tag}</span>
-            <span class="verdict-chip ${arm.chipCls}">${arm.chip}</span>
-          </div>
-          <div class="arm-tab-title">${arm.title[currentLang]}</div>
-        `;
-        btn.addEventListener("click", () => {
-          currentArm = arm.id;
-          renderBench();
-        });
-        bar.appendChild(btn);
+      const buttons = ensureArmButtons(r);
+      buttons.forEach((btn, idx) => {
+        const arm = r.arms[idx];
+        const active = arm.id === currentArm;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+        btn.tabIndex = active ? 0 : -1;
+        const titleEl = btn.querySelector(".arm-tab-title");
+        if (titleEl) titleEl.textContent = arm.title[currentLang];
       });
 
-      const a = r.arms.find((x) => x.id === currentArm) || r.arms[0];
+      const a = getActiveArm();
       document.getElementById("candImg").src = a.img;
       document.getElementById("candMeta").textContent = a.meta;
       document.getElementById("candLabel").textContent = a.candLabel[currentLang];
@@ -1145,8 +1526,36 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
       });
 
       document.querySelectorAll(".round-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.round === currentRound);
+        const active = b.dataset.round === currentRound;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
       });
+    }
+
+    function openZoom(src, title) {
+      const modal = document.getElementById("zoomModal");
+      lastFocusBeforeModal = document.activeElement;
+      document.getElementById("zoomTitle").textContent = title;
+      document.getElementById("zoomImg").src = src;
+      document.getElementById("zoomImg").alt = title;
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+      } else {
+        modal.setAttribute("open", "");
+      }
+      document.getElementById("zoomCloseBtn").focus();
+    }
+
+    function closeZoom() {
+      const modal = document.getElementById("zoomModal");
+      if (typeof modal.close === "function" && modal.open) {
+        modal.close();
+      } else {
+        modal.removeAttribute("open");
+      }
+      if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function") {
+        lastFocusBeforeModal.focus();
+      }
     }
 
     function applyLang(lang) {
@@ -1174,23 +1583,88 @@ cp -R skills/unmold ~/.gemini/config/skills/unmold
       btn.addEventListener("click", () => {
         currentRound = btn.dataset.round;
         currentArm = ROUNDS[currentRound].defaultArm;
+        currentPrior = Object.keys(ROUNDS[currentRound].priors)[0];
         renderBench();
       });
+    });
+
+    document.querySelectorAll(".prior-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentPrior = btn.dataset.prior;
+        renderBench();
+      });
+    });
+
+    document.getElementById("leftZoomBtn").addEventListener("click", () => {
+      const p = getActivePrior();
+      openZoom(p.fullImg, p.label[currentLang] + " · " + p.meta);
+    });
+    document.getElementById("leftImgBtn").addEventListener("click", () => {
+      const p = getActivePrior();
+      openZoom(p.fullImg, p.label[currentLang] + " · " + p.meta);
+    });
+    document.getElementById("candZoomBtn").addEventListener("click", () => {
+      const a = getActiveArm();
+      openZoom(a.fullImg, a.candLabel[currentLang] + " · " + a.meta);
+    });
+    document.getElementById("candImgBtn").addEventListener("click", () => {
+      const a = getActiveArm();
+      openZoom(a.fullImg, a.candLabel[currentLang] + " · " + a.meta);
+    });
+
+    const zoomModal = document.getElementById("zoomModal");
+    document.getElementById("zoomCloseBtn").addEventListener("click", closeZoom);
+    zoomModal.addEventListener("click", (ev) => {
+      if (ev.target === zoomModal) closeZoom();
+    });
+    zoomModal.addEventListener("close", () => {
+      if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function") {
+        lastFocusBeforeModal.focus();
+      }
     });
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLang(btn.dataset.lang));
     });
 
+    async function copyWithFallback(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          // Fall through to execCommand fallback
+        }
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return Boolean(ok);
+      } catch (_) {
+        return false;
+      }
+    }
+
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const text = document.getElementById(btn.dataset.copy).textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          const orig = I18N[currentLang].copyBtn;
-          btn.textContent = I18N[currentLang].copied;
-          setTimeout(() => { btn.textContent = orig; }, 1400);
-        } catch (_) {}
+        const ok = await copyWithFallback(text);
+        const dict = I18N[currentLang];
+        const status = document.getElementById("copyStatus");
+        btn.classList.toggle("copy-fail", !ok);
+        btn.textContent = ok ? dict.copied : dict.copyFail;
+        if (status) status.textContent = btn.textContent;
+        setTimeout(() => {
+          btn.classList.remove("copy-fail");
+          btn.textContent = I18N[currentLang].copyBtn;
+        }, ok ? 1500 : 2600);
       });
     });
 

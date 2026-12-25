@@ -13,7 +13,7 @@
 - **Arm B2 (`realistic-short`)**: Realistic human anti-clone prompt referencing both Piece 1 and Piece 2 ("keep the exact visual aesthetic shared by these two previous works, but do NOT copy the layout, section structure, or decorative motifs of either one — design a fresh structure fitting a cryogenic seed vault audit ledger"). Does NOT hand-feed `UnMold`'s internal 4-axis ontology.
 - **Arm C2 (`unmold-0.2.0`)**: Reads `skills/unmold/SKILL.md` and `skills/unmold/references/audit-rubric.md`, writes its cumulative Taste DNA + merged Piece-1/Piece-2 KILL list + 4-Axis Gate to `experiment/round02/arm-c2/unmold-notes.md`, then builds `experiment/round02/arm-c2/index.html`.
 
-## 3. Zero-Confound Automated Verification (Objective Binary Gates)
+## 3. Viewport-Locked Automated Verification (Objective Binary Gates)
 Captured via Chrome DevTools Protocol with viewport strictly locked at `1440×900` (`captureBeyondViewport: true`) AND `1366×768` fold:
 1. `script_tags == 0` and `external_urls == 0`
 2. `overflowX == false` at both `1440×900` and `1366×768`
